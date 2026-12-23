@@ -13,7 +13,7 @@ Construído com React e Vite, este projeto reúne experiência profissional, tec
 | Área | O que apresenta |
 | --- | --- |
 | **Experiência** | Atuação em sistemas financeiros, microsserviços, modernização e produtos de gestão. |
-| **Especialidades** | .NET, C#, Node.js, React, AWS, SQL, NoSQL e Docker. |
+| **Especialidades** | .NET, C#, Node.js, React, Azure, AWS, Kafka, SQL, NoSQL e Docker. |
 | **Projetos** | Unirota e Homevault API, com links para os repositórios. |
 | **Contato** | LinkedIn, GitHub, e-mail e currículos localizados. |
 
