@@ -25,20 +25,20 @@ export const technologies = [
   },
   {
     number: '05',
-    title: 'AWS',
+    title: 'Azure & AWS',
     text: 'Cloud, deploy e infraestrutura preparados para entregar disponibilidade e escala.',
     category: 'CLOUD',
   },
   {
     number: '06',
-    title: 'SQL',
-    text: 'Modelagem relacional, consultas eficientes e dados organizados para o negócio.',
-    category: 'DADOS',
+    title: 'Kafka',
+    text: 'Mensageria assíncrona para a comunicação entre serviços e microsserviços.',
+    category: 'MENSAGERIA',
   },
   {
     number: '07',
-    title: 'NoSQL',
-    text: 'Estruturas flexíveis para cenários distribuídos, rápidos e orientados a documentos.',
+    title: 'SQL & NoSQL',
+    text: 'Modelagem relacional, consultas eficientes e estruturas flexíveis orientadas a documentos.',
     category: 'DADOS',
   },
   {
@@ -52,24 +52,24 @@ export const technologies = [
 export const experiences = [
   {
     number: '01',
-    role: 'Desenvolvedor Backend',
+    role: 'Engenheiro de Software Backend Sênior',
     period: 'MAI/2025 - ATUAL',
     domain: 'SISTEMAS FINANCEIROS REGULADOS',
-    description: 'Evoluo APIs, workers e rotinas críticas com .NET, VB e TypeScript, integrando serviços externos e dados SQL e NoSQL. Também participo da preparação de ambientes UAT, GMUDs e deploys.',
+    description: 'Desenvolvo APIs, workers e integrações em .NET e TypeScript, com Kafka, Azure, AWS e bancos SQL e NoSQL. Também preparo ambientes UAT, elaboro GMUDs e participo dos deploys em produção.',
   },
   {
     number: '02',
-    role: 'Desenvolvedor de Software',
+    role: 'Engenheiro de Software Backend',
     period: 'AGO/2024 - MAI/2025',
     domain: 'MICROSSERVIÇOS E MODERNIZAÇÃO',
-    description: 'Desenvolvi APIs .NET/C# em microsserviços e interfaces com Razor e JavaScript, além de manter aplicações Xamarin. Atuei na modernização de sistemas legados com princípios de arquitetura hexagonal.',
+    description: 'Desenvolvi APIs em C#/.NET para microsserviços, com Kafka, Azure e AWS, e migrei sistemas legados para arquitetura hexagonal. Também criei interfaces com Razor e JavaScript e mantive aplicativos Xamarin.',
   },
   {
     number: '03',
-    role: 'Desenvolvedor Full-stack',
+    role: 'Desenvolvedor Full-stack (de trainee a pleno)',
     period: 'JAN/2023 - AGO/2024',
     domain: 'PRODUTOS E SISTEMAS DE GESTÃO',
-    description: 'Atuei na evolução de um produto de gestão em .NET, contribuindo para APIs, regras de cálculo e fluxos internos. Participei de decisões de arquitetura, DDD, code review, CI/CD e ferramentas como query runner.',
+    description: 'Liderei o desenvolvimento de um novo sistema de faturamento e criei APIs e regras de negócio em .NET, com DDD. Também implementei um query runner, fiz code reviews e atuei no fluxo de CI/CD.',
   },
 ]
 

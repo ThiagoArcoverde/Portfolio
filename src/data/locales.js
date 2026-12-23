@@ -8,16 +8,16 @@ const englishTechnologies = [
   { number: '02', title: 'C#', text: 'Primary language for clear business rules, strong typing, and maintainable code.', category: 'LANGUAGE' },
   { number: '03', title: 'Node.js', text: 'Lightweight services, integrations, and event-driven APIs with JavaScript on the server.', category: 'BACKEND' },
   { number: '04', title: 'React', text: 'Component-based, accessible interfaces connected to product needs.', category: 'FRONTEND' },
-  { number: '05', title: 'AWS', text: 'Cloud, deployment, and infrastructure ready for availability and scale.', category: 'CLOUD' },
-  { number: '06', title: 'SQL', text: 'Relational modeling, efficient queries, and organized business data.', category: 'DATA' },
-  { number: '07', title: 'NoSQL', text: 'Flexible structures for distributed, fast, document-oriented scenarios.', category: 'DATA' },
+  { number: '05', title: 'Azure & AWS', text: 'Cloud, deployment, and infrastructure ready for availability and scale.', category: 'CLOUD' },
+  { number: '06', title: 'Kafka', text: 'Asynchronous messaging for communication between services and microservices.', category: 'MESSAGING' },
+  { number: '07', title: 'SQL & NoSQL', text: 'Relational modeling, efficient queries, and flexible document-oriented structures.', category: 'DATA' },
   { number: '08', title: 'Docker', text: 'Consistent environments for developing, testing, and shipping with less friction.', category: 'DEVOPS' },
 ]
 
 const englishExperiences = [
-  { number: '01', role: 'Backend Developer', period: 'MAY/2025 - PRESENT', domain: 'REGULATED FINANCIAL SYSTEMS', description: 'I evolve APIs, workers, and critical routines with .NET, VB, and TypeScript, integrating external services with SQL and NoSQL data. I also help prepare UAT environments, change windows, and deployments.' },
-  { number: '02', role: 'Software Developer', period: 'AUG/2024 - MAY/2025', domain: 'MICROSERVICES AND MODERNIZATION', description: 'I developed .NET/C# APIs in microservices and interfaces with Razor and JavaScript, while maintaining Xamarin applications. I worked on modernizing legacy systems with hexagonal architecture principles.' },
-  { number: '03', role: 'Full-stack Developer', period: 'JAN/2023 - AUG/2024', domain: 'PRODUCTS AND MANAGEMENT SYSTEMS', description: 'I helped evolve a .NET management product, contributing to APIs, calculation rules, and internal workflows. I took part in architecture decisions, DDD, code reviews, CI/CD, and tools such as query runners.' },
+  { number: '01', role: 'Senior Backend Software Engineer', period: 'MAY/2025 - PRESENT', domain: 'REGULATED FINANCIAL SYSTEMS', description: 'I develop APIs, workers, and integrations in .NET and TypeScript, with Kafka, Azure, AWS, and SQL and NoSQL databases. I also set up UAT environments, prepare change requests, and take part in production releases.' },
+  { number: '02', role: 'Backend Software Engineer', period: 'AUG/2024 - MAY/2025', domain: 'MICROSERVICES AND MODERNIZATION', description: 'I developed C#/.NET APIs for microservices, with Kafka, Azure, and AWS, and migrated legacy systems to hexagonal architecture. I also built interfaces with Razor and JavaScript and maintained Xamarin apps.' },
+  { number: '03', role: 'Full-stack Developer (trainee to mid-level)', period: 'JAN/2023 - AUG/2024', domain: 'PRODUCTS AND MANAGEMENT SYSTEMS', description: 'I led the development of a new billing system and built APIs and business rules in .NET, using DDD. I also built a query runner, reviewed code, and worked on the CI/CD pipeline.' },
 ]
 
 const englishProjects = [
@@ -48,16 +48,16 @@ const spanishTechnologies = [
   { number: '02', title: 'C#', text: 'Lenguaje principal para reglas de negocio claras, tipado fuerte y código sostenible.', category: 'LENGUAJE' },
   { number: '03', title: 'Node.js', text: 'Servicios ligeros, integraciones y APIs orientadas a eventos con JavaScript en el servidor.', category: 'BACKEND' },
   { number: '04', title: 'React', text: 'Interfaces basadas en componentes, accesibles y conectadas con las necesidades del producto.', category: 'FRONTEND' },
-  { number: '05', title: 'AWS', text: 'Cloud, despliegue e infraestructura preparados para ofrecer disponibilidad y escala.', category: 'CLOUD' },
-  { number: '06', title: 'SQL', text: 'Modelado relacional, consultas eficientes y datos organizados para el negocio.', category: 'DATOS' },
-  { number: '07', title: 'NoSQL', text: 'Estructuras flexibles para escenarios distribuidos, rápidos y orientados a documentos.', category: 'DATOS' },
+  { number: '05', title: 'Azure & AWS', text: 'Cloud, despliegue e infraestructura preparados para ofrecer disponibilidad y escala.', category: 'CLOUD' },
+  { number: '06', title: 'Kafka', text: 'Mensajería asíncrona para la comunicación entre servicios y microservicios.', category: 'MENSAJERÍA' },
+  { number: '07', title: 'SQL & NoSQL', text: 'Modelado relacional, consultas eficientes y estructuras flexibles orientadas a documentos.', category: 'DATOS' },
   { number: '08', title: 'Docker', text: 'Entornos consistentes para desarrollar, probar y publicar con menos fricción.', category: 'DEVOPS' },
 ]
 
 const spanishExperiences = [
-  { number: '01', role: 'Desarrollador Backend', period: 'MAY/2025 - ACTUALIDAD', domain: 'SISTEMAS FINANCIEROS REGULADOS', description: 'Evoluciono APIs, workers y rutinas críticas con .NET, VB y TypeScript, integrando servicios externos y datos SQL y NoSQL. También participo en la preparación de entornos UAT, ventanas de cambio y despliegues.' },
-  { number: '02', role: 'Desarrollador de Software', period: 'AGO/2024 - MAY/2025', domain: 'MICROSERVICIOS Y MODERNIZACIÓN', description: 'Desarrollé APIs .NET/C# en microservicios e interfaces con Razor y JavaScript, además de mantener aplicaciones Xamarin. Trabajé en la modernización de sistemas heredados con principios de arquitectura hexagonal.' },
-  { number: '03', role: 'Desarrollador Full-stack', period: 'ENE/2023 - AGO/2024', domain: 'PRODUCTOS Y SISTEMAS DE GESTIÓN', description: 'Trabajé en la evolución de un producto de gestión en .NET, contribuyendo a APIs, reglas de cálculo y flujos internos. Participé en decisiones de arquitectura, DDD, revisiones de código, CI/CD y herramientas como query runner.' },
+  { number: '01', role: 'Ingeniero de Software Backend Sénior', period: 'MAY/2025 - ACTUALIDAD', domain: 'SISTEMAS FINANCIEROS REGULADOS', description: 'Desarrollo APIs, workers e integraciones en .NET y TypeScript, con Kafka, Azure, AWS y bases de datos SQL y NoSQL. También preparo entornos UAT, elaboro solicitudes de cambio y participo en los despliegues a producción.' },
+  { number: '02', role: 'Ingeniero de Software Backend', period: 'AGO/2024 - MAY/2025', domain: 'MICROSERVICIOS Y MODERNIZACIÓN', description: 'Desarrollé APIs en C#/.NET para microservicios, con Kafka, Azure y AWS, y migré sistemas heredados a arquitectura hexagonal. También creé interfaces con Razor y JavaScript y mantuve aplicaciones Xamarin.' },
+  { number: '03', role: 'Desarrollador Full-stack (de trainee a semi sénior)', period: 'ENE/2023 - AGO/2024', domain: 'PRODUCTOS Y SISTEMAS DE GESTIÓN', description: 'Lideré el desarrollo de un nuevo sistema de facturación y creé APIs y reglas de negocio en .NET, con DDD. También implementé un query runner, realicé code reviews y trabajé en el flujo de CI/CD.' },
 ]
 
 const spanishProjects = [
@@ -110,7 +110,7 @@ const portuguese = {
   hero: {
     greeting: 'Olá, me chamo',
     name: 'Thiago',
-    intro: 'Sou engenheiro de software especializado em .NET e C#. Gosto de entender o problema por trás do código e construir soluções simples, confiáveis e preparadas para crescer.',
+    intro: 'Sou engenheiro de software backend sênior, especializado em .NET e C#. Gosto de entender o problema por trás do código e construir soluções simples, confiáveis e preparadas para crescer.',
     note: 'Entre APIs, arquitetura e aprendizado constante, estou sempre tentando deixar o próximo passo mais claro do que o anterior.',
   },
   experience: {
@@ -173,7 +173,7 @@ const english = {
   hero: {
     greeting: "Hello, I'm",
     name: 'Thiago',
-    intro: 'I am a software engineer focused on .NET and C#. I like understanding the problem behind the code and building simple, reliable solutions ready to grow.',
+    intro: 'I am a senior backend software engineer focused on .NET and C#. I like understanding the problem behind the code and building simple, reliable solutions ready to grow.',
     note: 'Between APIs, architecture, and continuous learning, I am always trying to make the next step clearer than the last.',
   },
   experience: {
@@ -236,7 +236,7 @@ const spanish = {
   hero: {
     greeting: 'Hola, soy',
     name: 'Thiago',
-    intro: 'Soy ingeniero de software especializado en .NET y C#. Me gusta entender el problema detrás del código y construir soluciones simples, confiables y preparadas para crecer.',
+    intro: 'Soy ingeniero de software backend sénior, especializado en .NET y C#. Me gusta entender el problema detrás del código y construir soluciones simples, confiables y preparadas para crecer.',
     note: 'Entre APIs, arquitectura y aprendizaje constante, siempre intento que el próximo paso sea más claro que el anterior.',
   },
   experience: {
