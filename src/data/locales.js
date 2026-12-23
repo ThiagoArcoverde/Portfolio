@@ -115,6 +115,7 @@ const portuguese = {
   },
   experience: {
     heading: 'Experiência além',
+    accentPrefix: 'do ',
     accent: 'código.',
   },
   expertise: {
@@ -178,6 +179,7 @@ const english = {
   },
   experience: {
     heading: 'Experience beyond',
+    accentPrefix: '',
     accent: 'code.',
   },
   expertise: {
@@ -240,7 +242,8 @@ const spanish = {
     note: 'Entre APIs, arquitectura y aprendizaje constante, siempre intento que el próximo paso sea más claro que el anterior.',
   },
   experience: {
-    heading: 'Experiencia más allá del',
+    heading: 'Experiencia más allá',
+    accentPrefix: 'del ',
     accent: 'código.',
   },
   expertise: {
