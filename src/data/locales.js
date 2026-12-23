@@ -15,7 +15,7 @@ const englishTechnologies = [
 ]
 
 const englishExperiences = [
-  { number: '01', role: 'Senior Backend Software Engineer', period: 'MAY/2025 - PRESENT', domain: 'REGULATED FINANCIAL SYSTEMS', description: 'I develop APIs, workers, and integrations in .NET and TypeScript, with Kafka, Azure, AWS, and SQL and NoSQL databases. I also set up UAT environments, prepare change requests, and take part in production releases.' },
+  { number: '01', role: 'Senior Backend Software Engineer', period: 'MAY/2025 - PRESENT', domain: 'AML AND REGULATED FINANCIAL SYSTEMS', description: 'I focus on anti-money laundering (AML), with integrations for foreign exchange, cards and risk flags. I develop APIs, workers, and integrations in .NET and TypeScript, with Kafka, Azure, AWS, and SQL and NoSQL databases. I also set up UAT environments, prepare change requests, and take part in production releases.' },
   { number: '02', role: 'Backend Software Engineer', period: 'AUG/2024 - MAY/2025', domain: 'MICROSERVICES AND MODERNIZATION', description: 'I developed C#/.NET APIs for microservices, with Kafka, Azure, and AWS, and migrated legacy systems to hexagonal architecture. I also built interfaces with Razor and JavaScript and maintained Xamarin apps.' },
   { number: '03', role: 'Full-stack Developer (trainee to mid-level)', period: 'JAN/2023 - AUG/2024', domain: 'PRODUCTS AND MANAGEMENT SYSTEMS', description: 'I led the development of a new billing system and built APIs and business rules in .NET, using DDD. I also built a query runner, reviewed code, and worked on the CI/CD pipeline.' },
 ]
@@ -55,7 +55,7 @@ const spanishTechnologies = [
 ]
 
 const spanishExperiences = [
-  { number: '01', role: 'Ingeniero de Software Backend Sénior', period: 'MAY/2025 - ACTUALIDAD', domain: 'SISTEMAS FINANCIEROS REGULADOS', description: 'Desarrollo APIs, workers e integraciones en .NET y TypeScript, con Kafka, Azure, AWS y bases de datos SQL y NoSQL. También preparo entornos UAT, elaboro solicitudes de cambio y participo en los despliegues a producción.' },
+  { number: '01', role: 'Ingeniero de Software Backend Sénior', period: 'MAY/2025 - ACTUALIDAD', domain: 'PLD Y SISTEMAS FINANCIEROS REGULADOS', description: 'Me enfoco en la prevención del lavado de dinero (PLD), con integraciones de cambio de divisas, tarjetas y señalamientos de riesgo. Desarrollo APIs, workers e integraciones en .NET y TypeScript, con Kafka, Azure, AWS y bases de datos SQL y NoSQL. También preparo entornos UAT, elaboro solicitudes de cambio y participo en los despliegues a producción.' },
   { number: '02', role: 'Ingeniero de Software Backend', period: 'AGO/2024 - MAY/2025', domain: 'MICROSERVICIOS Y MODERNIZACIÓN', description: 'Desarrollé APIs en C#/.NET para microservicios, con Kafka, Azure y AWS, y migré sistemas heredados a arquitectura hexagonal. También creé interfaces con Razor y JavaScript y mantuve aplicaciones Xamarin.' },
   { number: '03', role: 'Desarrollador Full-stack (de trainee a semi sénior)', period: 'ENE/2023 - AGO/2024', domain: 'PRODUCTOS Y SISTEMAS DE GESTIÓN', description: 'Lideré el desarrollo de un nuevo sistema de facturación y creé APIs y reglas de negocio en .NET, con DDD. También implementé un query runner, realicé code reviews y trabajé en el flujo de CI/CD.' },
 ]

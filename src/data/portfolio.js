@@ -54,8 +54,8 @@ export const experiences = [
     number: '01',
     role: 'Engenheiro de Software Backend Sênior',
     period: 'MAI/2025 - ATUAL',
-    domain: 'SISTEMAS FINANCEIROS REGULADOS',
-    description: 'Desenvolvo APIs, workers e integrações em .NET e TypeScript, com Kafka, Azure, AWS e bancos SQL e NoSQL. Também preparo ambientes UAT, elaboro GMUDs e participo dos deploys em produção.',
+    domain: 'PLD E SISTEMAS FINANCEIROS REGULADOS',
+    description: 'Atuo com foco em prevenção à lavagem de dinheiro (PLD), com integrações de câmbio, cartões e apontamentos de risco. Desenvolvo APIs, workers e integrações em .NET e TypeScript, com Kafka, Azure, AWS e bancos SQL e NoSQL. Também preparo ambientes UAT, elaboro GMUDs e participo dos deploys em produção.',
   },
   {
     number: '02',
