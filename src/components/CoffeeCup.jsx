@@ -25,7 +25,7 @@ const splashes = [[-46, -40], [38, -52], [-24, -64], [58, -30], [14, -44]]
 
 export function CoffeeCup({ content }) {
   const cupRef = useRef(null)
-  const isOnScreen = useOnScreen(cupRef, 0.5)
+  const isOnScreen = useOnScreen(cupRef, 0.2)
   const [servings, setServings] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
 

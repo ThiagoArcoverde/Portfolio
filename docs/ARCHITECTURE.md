@@ -26,7 +26,7 @@ Create a directory only when its first file belongs there. Avoid generic `utils`
 - Keep page copy and repeatable collections in `src/data/`; components receive data through props.
 - Use CSS for layout, responsive behavior, and simple transitions. Keep global tokens in `:root` and colocate narrowly scoped component styles when the stylesheet grows enough to need them.
 - Keep the portfolio as one page until a second route has a clear user need. Do not add a router preemptively.
-- Prefer local, optimized assets. External services must fail gracefully and cannot be required for the first render.
+- Prefer local, optimized assets. The fonts in `src/assets/fonts/` are self-hosted under the SIL Open Font License, so the page looks the same on every device. External services must fail gracefully and cannot be required for the first render.
 
 ## Guardrails
 
