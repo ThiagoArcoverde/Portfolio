@@ -10,9 +10,7 @@ export function HeroSection({ content, resume }) {
             <span className="hero-greeting">{content.greeting} </span>
             <span className="hero-name"><span className="hero-first">Thiago</span> <span className="hero-surname">Arcoverde</span></span>
           </h1>
-          <p className="hero-lead">{content.lead}</p>
-          <p className="hero-intro">{content.intro}</p>
-          <p className="hero-facts">{content.facts}</p>
+          <p className="hero-role">{content.role}</p>
           <div className="actions">
             <a className="button button-primary" href="#contato">{content.contactLabel}</a>
             <a className="button" href="#projetos">{content.projectsLabel}</a>

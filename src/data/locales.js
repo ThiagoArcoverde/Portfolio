@@ -134,9 +134,7 @@ const portuguese = {
   },
   hero: {
     greeting: 'Olá, me chamo',
-    lead: 'Engenheiro de software backend sênior. APIs e integrações em .NET para sistemas financeiros regulados.',
-    intro: 'Gosto de entender o problema por trás do código e construir soluções simples, confiáveis e preparadas para crescer.',
-    facts: 'Moro no Brasil. Falo português, inglês e espanhol.',
+    role: 'Senior Software Engineer',
     projectsLabel: 'Ver projetos',
     next: 'Conheça meus projetos',
     contactLabel: 'Vamos conversar',
@@ -162,6 +160,7 @@ const portuguese = {
   contact: {
     heading: 'Vamos tomar um café?',
     intro: 'Quer falar sobre uma vaga ou um projeto? Me escreva por e-mail.',
+    facts: 'Moro no Brasil. Falo português, inglês e espanhol.',
     resumeLabel: 'Baixar currículo',
     resumeHref: portugueseResume,
     resumeFileName: 'curriculo-thiago-arcoverde-pt-br.pdf',
@@ -267,9 +266,7 @@ const english = {
   },
   hero: {
     greeting: "Hello, I'm",
-    lead: 'Senior backend software engineer. APIs and integrations in .NET for regulated financial systems.',
-    intro: 'I like understanding the problem behind the code and building simple, reliable solutions that can grow.',
-    facts: 'Based in Brazil. Fluent in English and Spanish.',
+    role: 'Senior Software Engineer',
     projectsLabel: 'View projects',
     next: 'See my projects',
     contactLabel: "Let's talk",
@@ -295,6 +292,7 @@ const english = {
   contact: {
     heading: "Let's grab a coffee.",
     intro: 'Want to talk about a role or a project? Send me an email.',
+    facts: 'Based in Brazil. Fluent in English and Spanish.',
     resumeLabel: 'Download resume',
     resumeHref: englishResume,
     resumeFileName: 'thiago-arcoverde-resume.pdf',
@@ -400,9 +398,7 @@ const spanish = {
   },
   hero: {
     greeting: 'Hola, soy',
-    lead: 'Ingeniero de software backend sénior. APIs e integraciones en .NET para sistemas financieros regulados.',
-    intro: 'Me gusta entender el problema detrás del código y construir soluciones simples, confiables y preparadas para crecer.',
-    facts: 'Vivo en Brasil. Hablo español, inglés y portugués.',
+    role: 'Senior Software Engineer',
     projectsLabel: 'Ver proyectos',
     next: 'Conoce mis proyectos',
     contactLabel: 'Hablemos',
@@ -428,6 +424,7 @@ const spanish = {
   contact: {
     heading: '¿Tomamos un café?',
     intro: '¿Quieres hablar sobre una vacante o un proyecto? Escríbeme por correo.',
+    facts: 'Vivo en Brasil. Hablo español, inglés y portugués.',
     resumeLabel: 'Descargar currículum',
     resumeHref: spanishResume,
     resumeFileName: 'curriculo-thiago-arcoverde-es.pdf',
