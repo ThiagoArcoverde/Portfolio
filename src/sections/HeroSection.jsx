@@ -1,4 +1,4 @@
-import { Download } from 'lucide-react'
+import { ArrowDown, Download } from 'lucide-react'
 import { CoffeeCup } from '../components/CoffeeCup'
 
 export function HeroSection({ content, resume }) {
@@ -23,6 +23,7 @@ export function HeroSection({ content, resume }) {
         </div>
         <CoffeeCup content={content.cup} />
       </div>
+      <a className="hero-next" href="#projetos">{content.next} <ArrowDown aria-hidden="true" /></a>
     </section>
   )
 }

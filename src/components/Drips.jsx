@@ -13,15 +13,16 @@ function drawDrip([x, width, length]) {
   return `M${left - 14} 0V18q14 0 14 14V${length}a${radius} ${radius} 0 0 0 ${width} 0V32q0-14 14-14V0Z`
 }
 
-export function ContactDrips() {
+// Coffee running down from the section above into the one that holds it.
+export function Drips() {
   const dripsRef = useRef(null)
   const isOnScreen = useOnScreen(dripsRef, 0.6)
 
   return (
-    <svg ref={dripsRef} className={`contact-drips${isOnScreen ? '' : ' is-paused'}`} viewBox="0 0 1440 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <svg ref={dripsRef} className={`drips${isOnScreen ? '' : ' is-paused'}`} viewBox="0 0 1440 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
       <rect width="1440" height="19" />
       {drips.map((drip, index) => <path d={drawDrip(drip)} key={drip[0]} style={{ '--order': (index * 5) % drips.length }} />)}
-      <circle className="contact-drop" cx="770" cy="118" r="9" />
+      <circle className="drip-drop" cx="770" cy="118" r="9" />
     </svg>
   )
 }
