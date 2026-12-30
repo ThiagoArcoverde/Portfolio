@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { SiteFooter } from './components/SiteFooter'
 import { SiteHeader } from './components/SiteHeader'
-import { PageCarousel } from './components/PageCarousel'
 import { ContactSection } from './sections/ContactSection'
 import { ExperienceSection } from './sections/ExperienceSection'
 import { ExpertiseSection } from './sections/ExpertiseSection'
@@ -57,13 +56,11 @@ function App() {
     <div className={`site-shell${isThemeTransitioning ? ' theme-transition' : ''}`} data-theme={theme}>
       <SiteHeader theme={theme} onToggleTheme={toggleTheme} language={language} onChangeLanguage={changeLanguage} content={content.header} />
       <main id="top">
-        <PageCarousel content={content.carousel}>
-          <HeroSection content={content.hero} terminal={content.terminal} />
-          <ExperienceSection content={content.experience} experiences={content.experiences} />
-          <ExpertiseSection content={content.expertise} technologies={content.technologies} />
-          <ProjectsSection content={content.projects} projects={content.featuredProjects} />
-          <ContactSection content={content.contact} />
-        </PageCarousel>
+        <HeroSection content={content.hero} terminal={content.terminal} resume={content.contact} />
+        <ProjectsSection content={content.projects} projects={content.featuredProjects} theme={theme} />
+        <ExperienceSection content={content.experience} experiences={content.experiences} />
+        <ExpertiseSection content={content.expertise} technologies={content.technologies} />
+        <ContactSection content={content.contact} />
       </main>
       <SiteFooter />
     </div>

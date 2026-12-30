@@ -72,34 +72,3 @@ export const experiences = [
     description: 'Liderei o desenvolvimento de um novo sistema de faturamento e criei APIs e regras de negócio em .NET, com DDD. Também implementei um query runner, fiz code reviews e atuei no fluxo de CI/CD.',
   },
 ]
-
-export const featuredProjects = [
-  {
-    name: 'unirota',
-    type: 'PROTÓTIPO EM EQUIPE',
-    title: 'Unirota',
-    description: 'Protótipo de caronas universitárias. Atuei no aplicativo e na API, com autenticação, convites, perfil, busca e filtros.',
-    role: 'DESENVOLVEDOR · TEAM LEAD / PO',
-    stack: 'C#  ·  .NET  ·  React Native  ·  PostgreSQL  ·  SignalR',
-    accent: 'blue',
-    shape: '↔',
-    links: [
-      { label: 'Ver aplicativo', href: 'https://github.com/Unirota/Unirota.APP' },
-      { label: 'Ver API', href: 'https://github.com/Unirota/Unirota.API' },
-    ],
-  },
-  {
-    name: 'homevault-api',
-    type: 'API BACKEND',
-    title: 'Homevault API',
-    description: 'API em desenvolvimento para automações residenciais, organizada para evoluir com validação, persistência desacoplada e novas integrações.',
-    role: 'PROJETO INDIVIDUAL',
-    stack: 'C#  ·  .NET 10  ·  ASP.NET Core  ·  EF Core  ·  SQLite',
-    accent: 'coral',
-    shape: '⌂',
-    links: [
-      { label: 'Ver API', href: 'https://github.com/ThiagoArcoverde/homevault-api' },
-      { label: 'Ver WEB', href: 'https://github.com/ThiagoArcoverde/homevault-web' },
-    ],
-  },
-]

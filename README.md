@@ -14,13 +14,13 @@ Construído com React e Vite, este projeto reúne experiência profissional, tec
 | --- | --- |
 | **Experiência** | Atuação em sistemas financeiros, microsserviços, modernização e produtos de gestão. |
 | **Especialidades** | .NET, C#, Node.js, React, Azure, AWS, Kafka, SQL, NoSQL e Docker. |
-| **Projetos** | Unirota e Homevault API, com links para os repositórios. |
+| **Projetos** | BatteryBar, Homevault e Rhythmia, com imagens e links para os repositórios. |
 | **Contato** | LinkedIn, GitHub, e-mail e currículos localizados. |
 
 ## Recursos
 
 - Layout responsivo para desktop e dispositivos móveis.
-- Carrossel horizontal em telas grandes e navegação empilhada em telas menores.
+- Página única com menu de navegação por seções.
 - Conteúdo localizado em português, inglês e espanhol.
 - Idioma selecionável pela URL com `?lang=pt-BR`, `?lang=en` ou `?lang=es`; a escolha fica salva no navegador e é usada quando a URL não informa um idioma válido.
 - Tema claro e escuro persistido no navegador.
@@ -60,7 +60,7 @@ O Vite exibirá a URL local da aplicação no terminal.
 
 ```text
 src/
-  assets/       PDFs de currículo e outros assets locais
+  assets/       PDFs de currículo e imagens dos projetos
   components/   Componentes reutilizáveis
   data/         Conteúdo localizado e dados do portfólio
   sections/     Blocos de conteúdo compostos pela página

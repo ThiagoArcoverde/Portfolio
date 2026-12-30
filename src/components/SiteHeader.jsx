@@ -1,5 +1,5 @@
 import { Arrow } from './Arrow'
-import { Globe2, Moon, Sun } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 
 export function SiteHeader({ theme, onToggleTheme, language, onChangeLanguage, content }) {
   return (
@@ -8,9 +8,11 @@ export function SiteHeader({ theme, onToggleTheme, language, onChangeLanguage, c
         <span className="brand-mark">TA</span>
         <span>thiago<span className="brand-dot">.</span>dev</span>
       </a>
+      <nav className="navigation" aria-label={content.navigationLabel}>
+        {content.navigation.map((item) => <a href={item.href} key={item.href}>{item.label}</a>)}
+      </nav>
       <div className="header-actions">
         <div className="language-control" role="group" aria-label={content.languageLabel}>
-          <Globe2 className="language-icon" aria-hidden="true" />
           <div className={`language-switcher language-${language}`}>
           <button type="button" className={language === 'pt-BR' ? 'is-active' : ''} aria-pressed={language === 'pt-BR'} onClick={() => onChangeLanguage('pt-BR')}>PT</button>
           <button type="button" className={language === 'en' ? 'is-active' : ''} aria-pressed={language === 'en'} onClick={() => onChangeLanguage('en')}>EN</button>

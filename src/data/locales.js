@@ -1,4 +1,5 @@
-import { experiences, featuredProjects, technologies } from './portfolio'
+import { experiences, technologies } from './portfolio'
+import { buildProjects, englishProjectCopy, portugueseProjectCopy, spanishProjectCopy } from './projects'
 import portugueseResume from '../assets/resume/curriculo-thiago-arcoverde-pt-br.pdf'
 import englishResume from '../assets/resume/curriculo-thiago-arcoverde-en.pdf'
 import spanishResume from '../assets/resume/curriculo-thiago-arcoverde-es.pdf'
@@ -20,29 +21,6 @@ const englishExperiences = [
   { number: '03', role: 'Full-stack Developer (trainee to mid-level)', period: 'JAN/2023 - AUG/2024', domain: 'PRODUCTS AND MANAGEMENT SYSTEMS', description: 'I led the development of a new billing system and built APIs and business rules in .NET, using DDD. I also built a query runner, reviewed code, and worked on the CI/CD pipeline.' },
 ]
 
-const englishProjects = [
-  {
-    ...featuredProjects[0],
-    type: 'TEAM PROTOTYPE',
-    description: 'University carpooling prototype. I worked on the app and API, including authentication, invitations, profiles, search, and filters.',
-    role: 'DEVELOPER · TEAM LEAD / PO',
-    links: [
-      { label: 'View app', href: 'https://github.com/Unirota/Unirota.APP' },
-      { label: 'View API', href: 'https://github.com/Unirota/Unirota.API' },
-    ],
-  },
-  {
-    ...featuredProjects[1],
-    type: 'BACKEND API',
-    description: 'API in development for home automation, organized to evolve with validation, decoupled persistence, and new integrations.',
-    role: 'SOLO PROJECT',
-    links: [
-      { label: 'View API', href: 'https://github.com/ThiagoArcoverde/homevault-api' },
-      { label: 'View WEB', href: 'https://github.com/ThiagoArcoverde/homevault-web' },
-    ],
-  },
-]
-
 const spanishTechnologies = [
   { number: '01', title: '.NET', text: 'APIs robustas, servicios escalables y aplicaciones backend listas para evolucionar.', category: 'BACKEND' },
   { number: '02', title: 'C#', text: 'Lenguaje principal para reglas de negocio claras, tipado fuerte y código sostenible.', category: 'LENGUAJE' },
@@ -60,29 +38,6 @@ const spanishExperiences = [
   { number: '03', role: 'Desarrollador Full-stack (de trainee a semi sénior)', period: 'ENE/2023 - AGO/2024', domain: 'PRODUCTOS Y SISTEMAS DE GESTIÓN', description: 'Lideré el desarrollo de un nuevo sistema de facturación y creé APIs y reglas de negocio en .NET, con DDD. También implementé un query runner, realicé code reviews y trabajé en el flujo de CI/CD.' },
 ]
 
-const spanishProjects = [
-  {
-    ...featuredProjects[0],
-    type: 'PROTOTIPO EN EQUIPO',
-    description: 'Prototipo de viajes compartidos universitarios. Trabajé en la aplicación y la API, con autenticación, invitaciones, perfiles, búsqueda y filtros.',
-    role: 'DESARROLLADOR · TEAM LEAD / PO',
-    links: [
-      { label: 'Ver aplicación', href: 'https://github.com/Unirota/Unirota.APP' },
-      { label: 'Ver API', href: 'https://github.com/Unirota/Unirota.API' },
-    ],
-  },
-  {
-    ...featuredProjects[1],
-    type: 'API BACKEND',
-    description: 'API en desarrollo para automatización residencial, organizada para evolucionar con validación, persistencia desacoplada y nuevas integraciones.',
-    role: 'PROYECTO INDIVIDUAL',
-    links: [
-      { label: 'Ver API', href: 'https://github.com/ThiagoArcoverde/homevault-api' },
-      { label: 'Ver WEB', href: 'https://github.com/ThiagoArcoverde/homevault-web' },
-    ],
-  },
-]
-
 const portuguese = {
   language: 'pt-BR',
   header: {
@@ -91,14 +46,13 @@ const portuguese = {
     themeLight: 'Ativar tema claro',
     themeDark: 'Ativar tema escuro',
     languageLabel: 'Selecionar idioma',
-  },
-  carousel: {
-    ariaLabel: 'Conteúdo do portfólio',
-    instruction: 'Use as setas ou a roda do mouse para navegar entre os painéis',
-    navigation: 'Navegação do carrossel',
-    previous: 'Página anterior',
-    next: 'Próxima página',
-    panels: ['Principal', 'Experiência', 'Especialidades', 'Projetos', 'Contato'],
+    navigationLabel: 'Seções da página',
+    navigation: [
+      { href: '#projetos', label: 'Projetos' },
+      { href: '#experiencia', label: 'Experiência' },
+      { href: '#expertise', label: 'Tecnologias' },
+      { href: '#contato', label: 'Contato' },
+    ],
   },
   terminal: {
     ariaLabel: 'Resumo técnico',
@@ -111,7 +65,7 @@ const portuguese = {
     greeting: 'Olá, me chamo',
     name: 'Thiago',
     intro: 'Sou engenheiro de software backend sênior, especializado em .NET e C#. Gosto de entender o problema por trás do código e construir soluções simples, confiáveis e preparadas para crescer.',
-    note: 'Entre APIs, arquitetura e aprendizado constante, estou sempre tentando deixar o próximo passo mais claro do que o anterior.',
+    projectsLabel: 'Ver projetos',
   },
   experience: {
     heading: 'Experiência além',
@@ -121,7 +75,6 @@ const portuguese = {
   expertise: {
     heading: 'Tecnologias que conheço',
     accent: 'e uso.',
-    intro: 'Tecnologias que conheço e uso para construir produtos claros, confiáveis e prontos para crescer.',
   },
   projects: {
     heading: 'Alguns dos meus',
@@ -133,18 +86,13 @@ const portuguese = {
     heading: 'Como me',
     accent: 'encontrar?',
     intro: 'Quer conversar sobre produtos, APIs ou oportunidades? Escolha um caminho e me escreva.',
-    linkedinKicker: 'REDE PROFISSIONAL',
-    linkedinDescription: 'Perfil profissional',
-    githubKicker: 'CÓDIGO ABERTO',
-    githubDescription: 'Código e projetos',
-    emailKicker: 'CONTATO DIRETO',
     resumeLabel: 'Baixar currículo',
     resumeHref: portugueseResume,
     resumeFileName: 'curriculo-thiago-arcoverde-pt-br.pdf',
   },
   technologies,
   experiences,
-  featuredProjects,
+  featuredProjects: buildProjects(portugueseProjectCopy, 'pt'),
 }
 
 const english = {
@@ -155,14 +103,13 @@ const english = {
     themeLight: 'Enable light theme',
     themeDark: 'Enable dark theme',
     languageLabel: 'Select language',
-  },
-  carousel: {
-    ariaLabel: 'Portfolio content',
-    instruction: 'Use the arrows or mouse wheel to navigate between panels',
-    navigation: 'Carousel navigation',
-    previous: 'Previous page',
-    next: 'Next page',
-    panels: ['Home', 'Experience', 'Expertise', 'Projects', 'Contact'],
+    navigationLabel: 'Page sections',
+    navigation: [
+      { href: '#projetos', label: 'Projects' },
+      { href: '#experiencia', label: 'Experience' },
+      { href: '#expertise', label: 'Technologies' },
+      { href: '#contato', label: 'Contact' },
+    ],
   },
   terminal: {
     ariaLabel: 'Technical summary',
@@ -175,7 +122,7 @@ const english = {
     greeting: "Hello, I'm",
     name: 'Thiago',
     intro: 'I am a senior backend software engineer focused on .NET and C#. I like understanding the problem behind the code and building simple, reliable solutions ready to grow.',
-    note: 'Between APIs, architecture, and continuous learning, I am always trying to make the next step clearer than the last.',
+    projectsLabel: 'View projects',
   },
   experience: {
     heading: 'Experience beyond',
@@ -185,7 +132,6 @@ const english = {
   expertise: {
     heading: 'Technologies I know',
     accent: 'and use.',
-    intro: 'Technologies I know and use to build clear, reliable products ready to grow.',
   },
   projects: {
     heading: 'Some of my',
@@ -197,18 +143,13 @@ const english = {
     heading: 'How to',
     accent: 'find me?',
     intro: 'Want to talk about products, APIs, or opportunities? Choose a path and get in touch.',
-    linkedinKicker: 'PROFESSIONAL NETWORK',
-    linkedinDescription: 'Professional profile',
-    githubKicker: 'OPEN SOURCE',
-    githubDescription: 'Code and projects',
-    emailKicker: 'DIRECT CONTACT',
     resumeLabel: 'Download resume',
     resumeHref: englishResume,
     resumeFileName: 'curriculo-thiago-arcoverde-en.pdf',
   },
   technologies: englishTechnologies,
   experiences: englishExperiences,
-  featuredProjects: englishProjects,
+  featuredProjects: buildProjects(englishProjectCopy, 'en'),
 }
 
 const spanish = {
@@ -219,14 +160,13 @@ const spanish = {
     themeLight: 'Activar tema claro',
     themeDark: 'Activar tema oscuro',
     languageLabel: 'Seleccionar idioma',
-  },
-  carousel: {
-    ariaLabel: 'Contenido del portafolio',
-    instruction: 'Usa las flechas o la rueda del ratón para navegar entre los paneles',
-    navigation: 'Navegación del carrusel',
-    previous: 'Página anterior',
-    next: 'Página siguiente',
-    panels: ['Inicio', 'Experiencia', 'Especialidades', 'Proyectos', 'Contacto'],
+    navigationLabel: 'Secciones de la página',
+    navigation: [
+      { href: '#projetos', label: 'Proyectos' },
+      { href: '#experiencia', label: 'Experiencia' },
+      { href: '#expertise', label: 'Tecnologías' },
+      { href: '#contato', label: 'Contacto' },
+    ],
   },
   terminal: {
     ariaLabel: 'Resumen técnico',
@@ -239,7 +179,7 @@ const spanish = {
     greeting: 'Hola, soy',
     name: 'Thiago',
     intro: 'Soy ingeniero de software backend sénior, especializado en .NET y C#. Me gusta entender el problema detrás del código y construir soluciones simples, confiables y preparadas para crecer.',
-    note: 'Entre APIs, arquitectura y aprendizaje constante, siempre intento que el próximo paso sea más claro que el anterior.',
+    projectsLabel: 'Ver proyectos',
   },
   experience: {
     heading: 'Experiencia más allá',
@@ -249,7 +189,6 @@ const spanish = {
   expertise: {
     heading: 'Tecnologías que conozco',
     accent: 'y uso.',
-    intro: 'Tecnologías que conozco y uso para construir productos claros, confiables y listos para crecer.',
   },
   projects: {
     heading: 'Algunos de mis',
@@ -261,18 +200,13 @@ const spanish = {
     heading: 'Cómo',
     accent: 'encontrarme?',
     intro: '¿Quieres hablar sobre productos, APIs u oportunidades? Elige un camino y escríbeme.',
-    linkedinKicker: 'RED PROFESIONAL',
-    linkedinDescription: 'Perfil profesional',
-    githubKicker: 'CÓDIGO ABIERTO',
-    githubDescription: 'Código y proyectos',
-    emailKicker: 'CONTACTO DIRECTO',
     resumeLabel: 'Descargar currículum',
     resumeHref: spanishResume,
     resumeFileName: 'curriculo-thiago-arcoverde-es.pdf',
   },
   technologies: spanishTechnologies,
   experiences: spanishExperiences,
-  featuredProjects: spanishProjects,
+  featuredProjects: buildProjects(spanishProjectCopy, 'en'),
 }
 
 export const locales = { 'pt-BR': portuguese, en: english, es: spanish }
