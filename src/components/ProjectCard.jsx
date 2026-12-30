@@ -1,10 +1,10 @@
 import { Arrow } from './Arrow'
 
-export function ProjectCard({ project, theme, technologyLabel }) {
+export function ProjectCard({ project, theme, content }) {
   const image = project.images[theme]
 
   return (
-    <article className={`project project-${project.id}`}>
+    <article className={`project project-${project.id}`} id={project.id}>
       <div className="project-inner section-wrap">
         <div className="project-stage">
           <picture className="project-image">
@@ -17,7 +17,11 @@ export function ProjectCard({ project, theme, technologyLabel }) {
           <h3>{project.title}</h3>
           <p className="project-role">{project.role}</p>
           <p className="project-description">{project.description}</p>
-          <ul className="project-stack" aria-label={technologyLabel}>
+          <p className="project-decision">
+            <strong>{content.decision}</strong> {project.decision}{' '}
+            <a href={project.decisionHref} target="_blank" rel="noreferrer" aria-label={`${content.decisionLink}: ${project.title}`}>{content.decisionLink} <Arrow /></a>
+          </p>
+          <ul className="project-stack" aria-label={`${content.technologyLabel}: ${project.title}`}>
             {project.stack.map((technology) => <li key={technology}>{technology}</li>)}
           </ul>
           <div className="project-links">

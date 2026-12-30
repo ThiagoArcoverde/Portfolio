@@ -4,7 +4,7 @@ export function ExperienceSection({ content, experiences, spans }) {
   return (
     <section className="section section-wrap" id="experiencia" aria-labelledby="experience-title">
       <div className="section-heading">
-        <h2 id="experience-title">{content.heading} {content.accentPrefix}{content.accent}</h2>
+        <h2 id="experience-title">{content.heading}</h2>
       </div>
       <CareerTimeline spans={spans} />
       <div className="experience-list">

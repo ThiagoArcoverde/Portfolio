@@ -14,7 +14,7 @@ export const technologies = [
   {
     number: '03',
     title: 'Node.js',
-    text: 'Serviços leves, integrações e APIs orientadas a eventos com JavaScript no servidor.',
+    text: 'Rotinas em TypeScript e NestJS integradas a endpoints GraphQL, no trabalho.',
     category: 'BACKEND',
   },
   {
@@ -44,7 +44,7 @@ export const technologies = [
   {
     number: '08',
     title: 'Docker',
-    text: 'Ambientes consistentes para desenvolver, testar e publicar com menos atrito.',
+    text: 'Ambientes consistentes para desenvolver, testar e publicar.',
     category: 'DEVOPS',
   },
 ]
@@ -53,23 +53,23 @@ export const experiences = [
   {
     number: '01',
     role: 'Engenheiro de Software Backend Sênior',
-    period: 'Mai/2025 – atual',
+    period: 'Mai 2025 – atual',
     domain: 'PLD e sistemas financeiros regulados',
-    description: 'Atuo com foco em prevenção à lavagem de dinheiro (PLD), com integrações de câmbio, cartões e apontamentos de risco. Desenvolvo APIs, workers e integrações em .NET e TypeScript, com Kafka, Azure, AWS e bancos SQL e NoSQL. Também preparo ambientes UAT, elaboro GMUDs e participo dos deploys em produção.',
+    description: 'Atuo com foco em prevenção à lavagem de dinheiro (PLD), com integrações de câmbio, cartões e apontamentos de risco. Automatizei o cadastro de usuários em um sistema de PLD pela API de um fornecedor e adicionei políticas de resiliência com Polly. Desenvolvo APIs, workers e integrações em .NET e TypeScript, com Kafka, Azure, AWS e bancos SQL e NoSQL. Também preparo ambientes UAT, elaboro GMUDs e participo dos deploys em produção.',
   },
   {
     number: '02',
     role: 'Engenheiro de Software Backend',
-    period: 'Ago/2024 – Mai/2025',
+    period: 'Ago 2024 – Mai 2025',
     domain: 'Microsserviços e modernização',
     description: 'Desenvolvi APIs em C#/.NET para microsserviços, com Kafka, Azure e AWS, e migrei sistemas legados para arquitetura hexagonal. Também criei interfaces com Razor e JavaScript e mantive aplicativos Xamarin.',
   },
   {
     number: '03',
     role: 'Desenvolvedor Full‑stack (de trainee a pleno)',
-    period: 'Jan/2023 – Ago/2024',
+    period: 'Jan 2023 – Ago 2024',
     domain: 'Produtos e sistemas de gestão',
-    description: 'Liderei o desenvolvimento de um novo sistema de faturamento e criei APIs e regras de negócio em .NET, com DDD. Também implementei um query runner, fiz code reviews e atuei no fluxo de CI/CD.',
+    description: 'Liderei o desenvolvimento de um novo sistema de faturamento e criei APIs e regras de negócio em .NET, com DDD. Também implementei um query runner e um interpretador de scripts de cálculo, fiz code reviews e atuei no fluxo de CI/CD.',
   },
 ]
 
@@ -84,6 +84,7 @@ export const careerSpans = [
 export const technologyUsage = {
   '.NET': ['BatteryBar', 'Homevault', 'Rhythmia', 'work'],
   'C#': ['BatteryBar', 'Homevault', 'Rhythmia', 'work'],
+  'Node.js': ['work'],
   React: ['Homevault'],
   'Azure & AWS': ['work'],
   Kafka: ['work'],

@@ -6,37 +6,37 @@ import englishResume from '../assets/resume/curriculo-thiago-arcoverde-en.pdf'
 import spanishResume from '../assets/resume/curriculo-thiago-arcoverde-es.pdf'
 
 const englishTechnologies = [
-  { number: '01', title: '.NET', text: 'APIs, workers, and integrations in production, and the base of all three projects on this page.', category: 'BACKEND' },
+  { number: '01', title: '.NET', text: 'APIs, workers, and integrations in production, and the foundation of all three projects on this page.', category: 'BACKEND' },
   { number: '02', title: 'C#', text: 'My main language, from business rules to the BatteryBar interface on Windows.', category: 'LANGUAGE' },
-  { number: '03', title: 'Node.js', text: 'Lightweight services, integrations, and event-driven APIs with JavaScript on the server.', category: 'BACKEND' },
+  { number: '03', title: 'Node.js', text: 'TypeScript and NestJS routines integrated with GraphQL endpoints at work.', category: 'BACKEND' },
   { number: '04', title: 'React', text: 'The Homevault web app and this website.', category: 'FRONTEND' },
   { number: '05', title: 'Azure & AWS', text: 'The cloud behind the systems I work on, from UAT to production releases.', category: 'CLOUD' },
   { number: '06', title: 'Kafka', text: 'Messaging between microservices, in my current and previous jobs.', category: 'MESSAGING' },
   { number: '07', title: 'SQL & NoSQL', text: 'Both models at work, and SQLite in Homevault and Rhythmia.', category: 'DATA' },
-  { number: '08', title: 'Docker', text: 'Consistent environments for developing, testing, and shipping with less friction.', category: 'DEVOPS' },
+  { number: '08', title: 'Docker', text: 'Consistent environments for development, testing, and deployment.', category: 'DEVOPS' },
 ]
 
 const englishExperiences = [
-  { number: '01', role: 'Senior Backend Software Engineer', period: 'May/2025 – present', domain: 'AML and regulated financial systems', description: 'I focus on anti-money laundering (AML), with integrations for foreign exchange, cards and risk flags. I develop APIs, workers, and integrations in .NET and TypeScript, with Kafka, Azure, AWS, and SQL and NoSQL databases. I also set up UAT environments, prepare change requests, and take part in production releases.' },
-  { number: '02', role: 'Backend Software Engineer', period: 'Aug/2024 – May/2025', domain: 'Microservices and modernization', description: 'I developed C#/.NET APIs for microservices, with Kafka, Azure, and AWS, and migrated legacy systems to hexagonal architecture. I also built interfaces with Razor and JavaScript and maintained Xamarin apps.' },
-  { number: '03', role: 'Full‑stack Developer (trainee to mid-level)', period: 'Jan/2023 – Aug/2024', domain: 'Products and management systems', description: 'I led the development of a new billing system and built APIs and business rules in .NET, using DDD. I also built a query runner, reviewed code, and worked on the CI/CD pipeline.' },
+  { number: '01', role: 'Senior Backend Software Engineer', period: 'May 2025 – present', domain: 'AML and regulated financial systems', description: 'I focus on anti-money laundering (AML), with integrations for foreign exchange, cards, and risk flags. I automated adding users to an AML system through a vendor API and added resilience policies with Polly. I develop APIs, workers, and integrations in .NET and TypeScript, with Kafka, Azure, AWS, and SQL and NoSQL databases. I also set up UAT environments, prepare change requests, and take part in production releases.' },
+  { number: '02', role: 'Backend Software Engineer', period: 'Aug 2024 – May 2025', domain: 'Microservices and modernization', description: 'I developed C#/.NET APIs for microservices, with Kafka, Azure, and AWS, and migrated legacy systems to hexagonal architecture. I also built interfaces with Razor and JavaScript and maintained Xamarin apps.' },
+  { number: '03', role: 'Full‑stack Developer (trainee to mid-level)', period: 'Jan 2023 – Aug 2024', domain: 'Products and management systems', description: 'I led the development of a new billing system and built APIs and business rules in .NET, using DDD. I also built a query runner and an interpreter for calculation scripts, reviewed code, and worked on the CI/CD pipeline.' },
 ]
 
 const spanishTechnologies = [
   { number: '01', title: '.NET', text: 'APIs, workers e integraciones en producción, y la base de los tres proyectos de esta página.', category: 'BACKEND' },
   { number: '02', title: 'C#', text: 'Mi lenguaje principal, de las reglas de negocio a la interfaz de BatteryBar en Windows.', category: 'LENGUAJE' },
-  { number: '03', title: 'Node.js', text: 'Servicios ligeros, integraciones y APIs orientadas a eventos con JavaScript en el servidor.', category: 'BACKEND' },
+  { number: '03', title: 'Node.js', text: 'Rutinas en TypeScript y NestJS integradas con endpoints GraphQL, en el trabajo.', category: 'BACKEND' },
   { number: '04', title: 'React', text: 'El panel web de Homevault y este sitio.', category: 'FRONTEND' },
   { number: '05', title: 'Azure & AWS', text: 'La nube de los sistemas en los que trabajo, de las pruebas al despliegue en producción.', category: 'CLOUD' },
   { number: '06', title: 'Kafka', text: 'Mensajería entre microservicios, en mi trabajo actual y en el anterior.', category: 'MENSAJERÍA' },
   { number: '07', title: 'SQL & NoSQL', text: 'Los dos modelos en el trabajo, y SQLite en Homevault y Rhythmia.', category: 'DATOS' },
-  { number: '08', title: 'Docker', text: 'Entornos consistentes para desarrollar, probar y publicar con menos fricción.', category: 'DEVOPS' },
+  { number: '08', title: 'Docker', text: 'Entornos consistentes para desarrollar, probar y publicar.', category: 'DEVOPS' },
 ]
 
 const spanishExperiences = [
-  { number: '01', role: 'Ingeniero de Software Backend Sénior', period: 'May/2025 – actualidad', domain: 'PLD y sistemas financieros regulados', description: 'Me enfoco en la prevención del lavado de dinero (PLD), con integraciones de cambio de divisas, tarjetas y señalamientos de riesgo. Desarrollo APIs, workers e integraciones en .NET y TypeScript, con Kafka, Azure, AWS y bases de datos SQL y NoSQL. También preparo entornos UAT, elaboro solicitudes de cambio y participo en los despliegues a producción.' },
-  { number: '02', role: 'Ingeniero de Software Backend', period: 'Ago/2024 – May/2025', domain: 'Microservicios y modernización', description: 'Desarrollé APIs en C#/.NET para microservicios, con Kafka, Azure y AWS, y migré sistemas heredados a arquitectura hexagonal. También creé interfaces con Razor y JavaScript y mantuve aplicaciones Xamarin.' },
-  { number: '03', role: 'Desarrollador Full‑stack (de trainee a semi sénior)', period: 'Ene/2023 – Ago/2024', domain: 'Productos y sistemas de gestión', description: 'Lideré el desarrollo de un nuevo sistema de facturación y creé APIs y reglas de negocio en .NET, con DDD. También implementé un query runner, realicé code reviews y trabajé en el flujo de CI/CD.' },
+  { number: '01', role: 'Ingeniero de Software Backend Sénior', period: 'May 2025 – actualidad', domain: 'PLD y sistemas financieros regulados', description: 'Me enfoco en la prevención del lavado de dinero (PLD), con integraciones de cambio de divisas, tarjetas y señalamientos de riesgo. Automaticé el alta de usuarios en un sistema de PLD mediante la API de un proveedor y añadí políticas de resiliencia con Polly. Desarrollo APIs, workers e integraciones en .NET y TypeScript, con Kafka, Azure, AWS y bases de datos SQL y NoSQL. También preparo entornos UAT, elaboro solicitudes de cambio y participo en los despliegues a producción.' },
+  { number: '02', role: 'Ingeniero de Software Backend', period: 'Ago 2024 – May 2025', domain: 'Microservicios y modernización', description: 'Desarrollé APIs en C#/.NET para microservicios, con Kafka, Azure y AWS, y migré sistemas heredados a arquitectura hexagonal. También creé interfaces con Razor y JavaScript y mantuve aplicaciones Xamarin.' },
+  { number: '03', role: 'Desarrollador Full‑stack (de trainee a semi sénior)', period: 'Ene 2023 – Ago 2024', domain: 'Productos y sistemas de gestión', description: 'Lideré el desarrollo de un nuevo sistema de facturación y creé APIs y reglas de negocio en .NET, con DDD. También implementé un query runner y un intérprete de scripts de cálculo, realicé code reviews y trabajé en el flujo de CI/CD.' },
 ]
 
 const portuguese = {
@@ -97,6 +97,7 @@ const portuguese = {
     },
     bots: {
       title: 'Bots para Discord',
+      example: 'Um bot que eu fiz: Rhythmia',
       channel: 'comunidade',
       name: 'Seu bot',
       input: 'Conversar em #comunidade',
@@ -108,6 +109,7 @@ const portuguese = {
           title: 'Hoje, às 20h',
           answer: 'Quer que eu avise 10 minutos antes?',
           choices: ['Quero o aviso', 'Agora não'],
+          replies: ['Combinado! Aviso você às 19h50.', 'Sem problema. Até mais tarde!'],
         },
         {
           id: 'welcome',
@@ -116,6 +118,7 @@ const portuguese = {
           title: 'Boas-vindas, Ana!',
           answer: 'Escolha o que você curte para abrir os canais.',
           choices: ['Jogos', 'Música', 'Estudos'],
+          replies: ['Pronto! Os canais de jogos estão abertos.', 'Pronto! Os canais de música estão abertos.', 'Pronto! Os canais de estudo estão abertos.'],
         },
         {
           id: 'raffle',
@@ -124,6 +127,7 @@ const portuguese = {
           title: 'Dá sim, até meia-noite',
           answer: 'É só tocar no botão para participar.',
           choices: ['Participar'],
+          replies: ['Inscrição feita. Boa sorte, Ana!'],
         },
       ],
     },
@@ -132,14 +136,13 @@ const portuguese = {
     greeting: 'Olá, me chamo',
     lead: 'Engenheiro de software backend sênior. APIs e integrações em .NET para sistemas financeiros regulados.',
     intro: 'Gosto de entender o problema por trás do código e construir soluções simples, confiáveis e preparadas para crescer.',
+    facts: 'Moro no Brasil. Falo português, inglês e espanhol.',
     projectsLabel: 'Ver projetos',
     contactLabel: 'Vamos conversar',
     cup: { serve: 'Servir mais um café', served: 'Cafés servidos', pause: 'Pausar animação', play: 'Continuar animação' },
   },
   experience: {
-    heading: 'Experiência além',
-    accentPrefix: 'do ',
-    accent: 'código.',
+    heading: 'Experiência',
   },
   expertise: {
     heading: 'Tecnologias que conheço',
@@ -151,6 +154,8 @@ const portuguese = {
     heading: 'Alguns dos meus',
     accent: ' projetos.',
     technologyLabel: 'Tecnologias',
+    decision: 'Decisão técnica:',
+    decisionLink: 'Ver no código',
     repositories: 'Ver todos no GitHub',
   },
   contact: {
@@ -189,7 +194,7 @@ const english = {
   },
   freelance: {
     heading: 'I also freelance.',
-    intro: 'Outside my job, I build landing pages and bots, specializing in Discord. Pick an example to see how it works.',
+    intro: 'Outside my job, I build landing pages and bots, with a focus on Discord. Pick an example to see how it works.',
     pickerLabel: 'Choose an example',
     pages: {
       title: 'Landing pages',
@@ -224,6 +229,7 @@ const english = {
     },
     bots: {
       title: 'Discord bots',
+      example: 'A bot I built: Rhythmia',
       channel: 'community',
       name: 'Your bot',
       input: 'Message #community',
@@ -235,6 +241,7 @@ const english = {
           title: 'Today, at 8 pm',
           answer: 'Want me to remind you 10 minutes before?',
           choices: ['Remind me', 'Not now'],
+          replies: ['Done! I will remind you at 7:50 pm.', 'No problem. See you later!'],
         },
         {
           id: 'welcome',
@@ -243,6 +250,7 @@ const english = {
           title: 'Welcome, Ana!',
           answer: 'Pick what you like to unlock the channels.',
           choices: ['Games', 'Music', 'Study'],
+          replies: ['Done! The game channels are open.', 'Done! The music channels are open.', 'Done! The study channels are open.'],
         },
         {
           id: 'raffle',
@@ -251,6 +259,7 @@ const english = {
           title: 'Yes, until midnight',
           answer: 'Just tap the button to join.',
           choices: ['Join'],
+          replies: ['You are in. Good luck, Ana!'],
         },
       ],
     },
@@ -258,15 +267,14 @@ const english = {
   hero: {
     greeting: "Hello, I'm",
     lead: 'Senior backend software engineer. APIs and integrations in .NET for regulated financial systems.',
-    intro: 'I like understanding the problem behind the code and building simple, reliable solutions ready to grow.',
+    intro: 'I like understanding the problem behind the code and building simple, reliable solutions that can grow.',
+    facts: 'Based in Brazil. Fluent in English and Spanish.',
     projectsLabel: 'View projects',
     contactLabel: "Let's talk",
     cup: { serve: 'Pour another coffee', served: 'Coffees poured', pause: 'Pause animation', play: 'Resume animation' },
   },
   experience: {
-    heading: 'Experience beyond',
-    accentPrefix: '',
-    accent: 'code.',
+    heading: 'Work experience',
   },
   expertise: {
     heading: 'Technologies I know',
@@ -278,6 +286,8 @@ const english = {
     heading: 'Some of my',
     accent: ' projects.',
     technologyLabel: 'Technologies',
+    decision: 'Technical decision:',
+    decisionLink: 'See the code',
     repositories: 'View all on GitHub',
   },
   contact: {
@@ -285,7 +295,7 @@ const english = {
     intro: 'Want to talk about a role or a project? Send me an email.',
     resumeLabel: 'Download resume',
     resumeHref: englishResume,
-    resumeFileName: 'curriculo-thiago-arcoverde-en.pdf',
+    resumeFileName: 'thiago-arcoverde-resume.pdf',
   },
   footer: { note: 'Made with coffee and code.' },
   technologies: englishTechnologies,
@@ -351,6 +361,7 @@ const spanish = {
     },
     bots: {
       title: 'Bots para Discord',
+      example: 'Un bot que hice: Rhythmia',
       channel: 'comunidad',
       name: 'Tu bot',
       input: 'Conversar en #comunidad',
@@ -362,6 +373,7 @@ const spanish = {
           title: 'Hoy, a las 20 h',
           answer: '¿Quieres que te avise 10 minutos antes?',
           choices: ['Sí, avísame', 'Ahora no'],
+          replies: ['¡Listo! Te aviso a las 19:50.', 'Sin problema. ¡Hasta luego!'],
         },
         {
           id: 'welcome',
@@ -370,6 +382,7 @@ const spanish = {
           title: '¡Hola, Ana!',
           answer: 'Elige lo que te gusta para abrir los canales.',
           choices: ['Juegos', 'Música', 'Estudio'],
+          replies: ['¡Listo! Los canales de juegos están abiertos.', '¡Listo! Los canales de música están abiertos.', '¡Listo! Los canales de estudio están abiertos.'],
         },
         {
           id: 'raffle',
@@ -378,6 +391,7 @@ const spanish = {
           title: 'Sí, hasta medianoche',
           answer: 'Solo toca el botón para participar.',
           choices: ['Participar'],
+          replies: ['Inscripción hecha. ¡Suerte, Ana!'],
         },
       ],
     },
@@ -386,14 +400,13 @@ const spanish = {
     greeting: 'Hola, soy',
     lead: 'Ingeniero de software backend sénior. APIs e integraciones en .NET para sistemas financieros regulados.',
     intro: 'Me gusta entender el problema detrás del código y construir soluciones simples, confiables y preparadas para crecer.',
+    facts: 'Vivo en Brasil. Hablo español, inglés y portugués.',
     projectsLabel: 'Ver proyectos',
     contactLabel: 'Hablemos',
     cup: { serve: 'Servir otro café', served: 'Cafés servidos', pause: 'Pausar animación', play: 'Reanudar animación' },
   },
   experience: {
-    heading: 'Experiencia más allá',
-    accentPrefix: 'del ',
-    accent: 'código.',
+    heading: 'Experiencia',
   },
   expertise: {
     heading: 'Tecnologías que conozco',
@@ -405,6 +418,8 @@ const spanish = {
     heading: 'Algunos de mis',
     accent: ' proyectos.',
     technologyLabel: 'Tecnologías',
+    decision: 'Decisión técnica:',
+    decisionLink: 'Ver el código',
     repositories: 'Ver todos en GitHub',
   },
   contact: {

@@ -9,7 +9,7 @@ export function ProjectsSection({ content, projects, theme }) {
         <a className="text-link" href="https://github.com/ThiagoArcoverde?tab=repositories" target="_blank" rel="noreferrer">{content.repositories} <Arrow /></a>
       </div>
       {projects.map((project) => (
-        <ProjectCard project={project} theme={theme} technologyLabel={`${content.technologyLabel}: ${project.title}`} key={project.id} />
+        <ProjectCard project={project} theme={theme} content={content} key={project.id} />
       ))}
     </section>
   )

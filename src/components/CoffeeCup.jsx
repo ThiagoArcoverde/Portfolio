@@ -5,7 +5,7 @@ import { useOnScreen } from './useOnScreen'
 
 // Steam made of code. The places listed here are where the symbols rest when nothing moves;
 // otherwise each one rises from the surface to the top, over and over.
-const SURFACE = 236
+const SURFACE = 262
 const TOP = 2
 const steam = [
   { text: '{', x: 168, y: 176, size: 46 },
@@ -46,7 +46,7 @@ export function CoffeeCup({ content }) {
           <g className="cup-vessel">
             <path className="cup-handle" d="M380 284c86-22 104 92-28 100" />
             <path className="cup-body" d="M90 250c0 96 44 166 96 184h108c52-18 96-88 96-184Z" />
-            <path className="cup-shade" d="M330 420c36-30 60-94 60-170h-34c0 80-24 142-62 184Z" />
+            <path className="cup-shade" d="M294 434c52-18 96-88 96-184h-34c0 80-24 142-62 184Z" />
             <text className="cup-print" x="226" y="374" textAnchor="middle">&gt;<tspan className="cup-cursor">_</tspan></text>
             <ellipse className="cup-rim" cx="240" cy="250" rx="150" ry="44" />
             <g clipPath="url(#cup-inside)">

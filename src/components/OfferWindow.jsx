@@ -3,7 +3,7 @@ import { useOnScreen } from './useOnScreen'
 
 // Title, example picker and a stage. The stage stays paused until it is on screen,
 // and picking an example plays it again from the start.
-export function OfferWindow({ title, pickerLabel, options, children }) {
+export function OfferWindow({ title, pickerLabel, options, footer, children }) {
   const windowRef = useRef(null)
   const isVisible = useOnScreen(windowRef, 0.3)
   const [selection, setSelection] = useState({ index: 0, run: 0 })
@@ -19,6 +19,7 @@ export function OfferWindow({ title, pickerLabel, options, children }) {
         </div>
       </div>
       {children(options[selection.index], selection.run)}
+      {footer}
     </div>
   )
 }

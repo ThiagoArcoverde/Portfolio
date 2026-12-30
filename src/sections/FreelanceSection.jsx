@@ -15,8 +15,8 @@ export function FreelanceSection({ content }) {
         <OfferWindow title={pages.title} pickerLabel={content.pickerLabel} options={pages.options}>
           {(option, run) => <PageDemo option={option} run={run} content={pages} />}
         </OfferWindow>
-        <OfferWindow title={bots.title} pickerLabel={content.pickerLabel} options={bots.options}>
-          {(option, run) => <BotDemo option={option} run={run} content={bots} />}
+        <OfferWindow title={bots.title} pickerLabel={content.pickerLabel} options={bots.options} footer={<a className="text-link" href="#rhythmia">{bots.example} <span aria-hidden="true">↑</span></a>}>
+          {(option, run) => <BotDemo option={option} key={run} content={bots} />}
         </OfferWindow>
       </div>
     </section>

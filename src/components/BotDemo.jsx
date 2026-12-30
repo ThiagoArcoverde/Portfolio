@@ -1,8 +1,12 @@
+import { useState } from 'react'
 import { Bot, Hash } from 'lucide-react'
 
-export function BotDemo({ option, run, content }) {
+export function BotDemo({ option, content }) {
+  const [choice, setChoice] = useState(null)
+  const reply = choice === null ? null : option.replies[choice]
+
   return (
-    <div className="demo bot-demo" key={run}>
+    <div className="demo bot-demo">
       <p className="bot-channel"><Hash aria-hidden="true" /> {content.channel}</p>
       <div className="bot-messages">
         <div className="bot-message bot-question">
@@ -17,8 +21,10 @@ export function BotDemo({ option, run, content }) {
               <span className="bot-typing" aria-hidden="true"><i /><i /><i /></span>
               <div className="bot-card">
                 <p className="bot-card-title">{option.title}</p>
-                <p>{option.answer}</p>
-                <p className="bot-choices">{option.choices.map((choice) => <span key={choice}>{choice}</span>)}</p>
+                <p role="status">{reply ?? option.answer}</p>
+                <div className="bot-choices">
+                  {option.choices.map((text, index) => <button type="button" aria-pressed={choice === index} onClick={() => setChoice(index)} key={text}>{text}</button>)}
+                </div>
               </div>
             </div>
           </div>
