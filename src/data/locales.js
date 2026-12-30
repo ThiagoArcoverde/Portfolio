@@ -197,7 +197,7 @@ const spanish = {
     repositories: 'Ver todos en GitHub',
   },
   contact: {
-    heading: 'Cómo',
+    heading: '¿Cómo',
     accent: 'encontrarme?',
     intro: '¿Quieres hablar sobre productos, APIs u oportunidades? Elige un camino y escríbeme.',
     resumeLabel: 'Descargar currículum',
