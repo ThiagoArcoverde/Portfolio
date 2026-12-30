@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { BrandCup } from './BrandCup'
 import { Menu, Moon, Sun, X } from 'lucide-react'
 
 const languages = [['pt-BR', 'PT'], ['en', 'EN'], ['es', 'ES']]
@@ -52,7 +53,8 @@ export function SiteHeader({ theme, onToggleTheme, language, onChangeLanguage, c
     <header className="site-header">
       <a className="skip-link" href="#projetos">{content.skip}</a>
       <a className="brand" href="#top" aria-label={content.brandLabel}>
-        <span>thiago<span className="brand-dot">.</span>dev</span>
+        <BrandCup />
+        <span className="brand-name">thiago<span className="brand-dot">.</span>dev</span>
       </a>
       <div className="header-actions">
         <div className="language-switcher" role="group" aria-label={content.languageLabel}>

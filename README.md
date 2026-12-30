@@ -24,7 +24,7 @@ Construído com React e Vite, este projeto reúne experiência profissional, tec
 - Página única com menu de navegação por seções.
 - Conteúdo localizado em português, inglês e espanhol.
 - Idioma selecionável pela URL com `?lang=pt-BR`, `?lang=en` ou `?lang=es`; a escolha fica salva no navegador e é usada quando a URL não informa um idioma válido.
-- Tema claro e escuro persistido no navegador.
+- Identidade visual de café e código, com tema escuro (café puro) e claro (café com leite) salvo no navegador.
 - Download do currículo correspondente ao idioma selecionado.
 - Navegação por teclado, foco visível e estrutura semântica.
 

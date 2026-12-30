@@ -68,7 +68,7 @@ function App() {
         <FreelanceSection content={content.freelance} />
         <ContactSection content={content.contact} />
       </main>
-      <SiteFooter />
+      <SiteFooter content={content.footer} />
     </div>
   )
 }

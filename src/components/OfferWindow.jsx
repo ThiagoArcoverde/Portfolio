@@ -1,21 +1,12 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
+import { useOnScreen } from './useOnScreen'
 
 // Title, example picker and a stage. The stage stays paused until it is on screen,
 // and picking an example plays it again from the start.
 export function OfferWindow({ title, pickerLabel, options, children }) {
   const windowRef = useRef(null)
-  const [isVisible, setIsVisible] = useState(false)
+  const isVisible = useOnScreen(windowRef, 0.3)
   const [selection, setSelection] = useState({ index: 0, run: 0 })
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return
-      observer.disconnect()
-      setIsVisible(true)
-    }, { threshold: 0.3 })
-    observer.observe(windowRef.current)
-    return () => observer.disconnect()
-  }, [])
 
   return (
     <div className={`offer${isVisible ? '' : ' is-paused'}`} ref={windowRef}>
