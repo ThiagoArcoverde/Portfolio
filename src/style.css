@@ -201,7 +201,7 @@ h3 { font-size: 1.45rem; }
 @keyframes demo-typing { 0%, 99% { opacity: 1; } }
 @keyframes demo-bounce { to { transform: translateY(-6px); } }
 
-/* Coffee: the cup in the hero, the beans in the timeline and the drips between sections */
+/* Coffee: the cup in the hero, the beans in the timeline and the drips above the contact */
 .cup { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; }
 .cup svg { display: block; width: 100%; height: auto; overflow: visible; }
 .cup-body, .cup-rim { fill: var(--cup); }
@@ -264,8 +264,10 @@ h3 { font-size: 1.45rem; }
 @keyframes hero-rise { from { opacity: 0; transform: translateY(28px); } }
 
 /* Projects: each one sits on a full-width band tinted with its own colour */
-#projetos { position: relative; padding-top: clamp(160px, 15vw, 210px); background: var(--surface); }
-#projetos .section-heading { margin-bottom: clamp(24px, 2.6vw, 36px); }
+/* The heading shares the band of the first project, so the change of colour marks where the projects start. */
+#projetos { padding-top: clamp(56px, 6vw, 92px); background: color-mix(in oklab, var(--batterybar) var(--tint), var(--paper)); }
+#projetos .project-batterybar { padding-top: 0; }
+#projetos .section-heading { margin-bottom: clamp(28px, 3.4vw, 52px); }
 .project { padding-block: clamp(48px, 7vw, 104px); background: color-mix(in oklab, var(--tone) var(--tint), var(--paper)); }
 .project-batterybar { --tone: var(--batterybar); }
 .project-homevault { --tone: var(--homevault); }
