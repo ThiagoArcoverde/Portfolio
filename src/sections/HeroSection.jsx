@@ -8,7 +8,7 @@ export function HeroSection({ content, resume }) {
         <div className="hero-copy">
           <h1 id="hero-title">
             <span className="hero-greeting">{content.greeting} </span>
-            <span className="hero-name">Thiago <span className="hero-surname">Arcoverde</span></span>
+            <span className="hero-name"><span className="hero-first">Thiago</span> <span className="hero-surname">Arcoverde</span></span>
           </h1>
           <p className="hero-lead">{content.lead}</p>
           <p className="hero-intro">{content.intro}</p>

@@ -134,7 +134,7 @@ const portuguese = {
     intro: 'Gosto de entender o problema por trás do código e construir soluções simples, confiáveis e preparadas para crescer.',
     projectsLabel: 'Ver projetos',
     contactLabel: 'Vamos conversar',
-    cup: { serve: 'Servir mais um café', served: 'Cafés servidos' },
+    cup: { serve: 'Servir mais um café', served: 'Cafés servidos', pause: 'Pausar animação', play: 'Continuar animação' },
   },
   experience: {
     heading: 'Experiência além',
@@ -261,7 +261,7 @@ const english = {
     intro: 'I like understanding the problem behind the code and building simple, reliable solutions ready to grow.',
     projectsLabel: 'View projects',
     contactLabel: "Let's talk",
-    cup: { serve: 'Pour another coffee', served: 'Coffees poured' },
+    cup: { serve: 'Pour another coffee', served: 'Coffees poured', pause: 'Pause animation', play: 'Resume animation' },
   },
   experience: {
     heading: 'Experience beyond',
@@ -388,7 +388,7 @@ const spanish = {
     intro: 'Me gusta entender el problema detrás del código y construir soluciones simples, confiables y preparadas para crecer.',
     projectsLabel: 'Ver proyectos',
     contactLabel: 'Hablemos',
-    cup: { serve: 'Servir otro café', served: 'Cafés servidos' },
+    cup: { serve: 'Servir otro café', served: 'Cafés servidos', pause: 'Pausar animación', play: 'Reanudar animación' },
   },
   experience: {
     heading: 'Experiencia más allá',
