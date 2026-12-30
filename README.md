@@ -2,7 +2,7 @@
 
 **Software Engineer** · .NET · C# · Backend
 
-[Portfólio](https://thiagoarcoverde.github.io/Portfolio/) · [GitHub](https://github.com/ThiagoArcoverde) · [LinkedIn](https://www.linkedin.com/in/thiago-arcoverde/)
+[Portfólio](https://thiagoarcoverde.dev/) · [GitHub](https://github.com/ThiagoArcoverde) · [LinkedIn](https://www.linkedin.com/in/thiago-arcoverde/)
 
 > Portfólio pessoal focado em engenharia de software, APIs e soluções backend confiáveis.
 
@@ -86,7 +86,7 @@ Os arquivos e nomes usados no download são associados ao idioma em [src/data/lo
 
 ## GitHub Pages
 
-O projeto usa a base `/Portfolio/`, definida em [vite.config.mjs](vite.config.mjs), para funcionar no GitHub Pages do repositório `Portfolio`.
+O site é publicado no GitHub Pages, no domínio `thiagoarcoverde.dev`. A base é relativa (`./`), definida em [vite.config.mjs](vite.config.mjs), então o mesmo build também funciona em `/Portfolio/`.
 
 Se a configuração de deploy ou o caminho base forem alterados, execute `npm run check` e confira os assets gerados em `dist/`.
 

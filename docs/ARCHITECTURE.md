@@ -41,5 +41,5 @@ Create a directory only when its first file belongs there. Avoid generic `utils`
 
 - Content-only changes belong in `src/data/` when applicable.
 - Reusable visual patterns belong in `src/components/`; page-specific layout belongs in `src/sections/`.
-- Changes to deployment must preserve the Vite `base` path and validate with `npm run check`.
+- Changes to deployment must keep the relative Vite `base`, which serves both the custom domain and `/Portfolio/`, and validate with `npm run check`.
 - When behavior becomes non-trivial, add focused automated tests with the smallest compatible test tooling rather than relying only on manual verification.

@@ -366,6 +366,11 @@ h3 { font-size: 1.45rem; }
   .technology-lead dt { font-size: clamp(2.3rem, 5.6vw, 3.6rem); }
 }
 
+@media (max-width: 1020px) {
+  .site-header { gap: 16px; }
+  .navigation { gap: 18px; }
+}
+
 @media (max-width: 900px) {
   .menu-button { display: grid; }
   .navigation { position: absolute; inset: 100% 0 auto; display: none; flex-direction: column; gap: 0; max-height: calc(100dvh - 68px); padding: 4px var(--gutter) 24px; overflow-y: auto; background: var(--paper); box-shadow: 0 24px 32px -16px rgb(0 0 0 / 45%); }
@@ -397,6 +402,7 @@ h3 { font-size: 1.45rem; }
 }
 
 @media (max-width: 480px) {
+  .brand-name { display: none; }
   .offer-picker { margin-left: -13px; }
   .page-body { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 0 10px; padding: 16px 18px; }
   .page-picture { align-self: start; margin-top: 24px; }
@@ -407,7 +413,6 @@ h3 { font-size: 1.45rem; }
 }
 
 @media (max-width: 370px) {
-  .brand-name { display: none; }
   .page-demo { height: 420px; }
   .bot-demo { height: 440px; }
 }

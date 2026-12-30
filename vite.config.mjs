@@ -1,7 +1,8 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/Portfolio/',
+  // Relative, so the same build works on the custom domain and under /Portfolio/ on github.io.
+  base: './',
   build: {
     rolldownOptions: {
       onwarn(warning, defaultHandler) {

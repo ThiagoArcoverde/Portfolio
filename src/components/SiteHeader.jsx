@@ -54,7 +54,7 @@ export function SiteHeader({ theme, onToggleTheme, language, onChangeLanguage, c
       <a className="skip-link" href="#projetos">{content.skip}</a>
       <a className="brand" href="#top" aria-label={content.brandLabel}>
         <BrandCup />
-        <span className="brand-name">thiago<span className="brand-dot">.</span>dev</span>
+        <span className="brand-name">thiagoarcoverde<span className="brand-dot">.</span>dev</span>
       </a>
       <div className="header-actions">
         <div className="language-switcher" role="group" aria-label={content.languageLabel}>
