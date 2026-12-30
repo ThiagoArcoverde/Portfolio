@@ -15,6 +15,7 @@ Construído com React e Vite, este projeto reúne experiência profissional, tec
 | **Experiência** | Atuação em sistemas financeiros, microsserviços, modernização e produtos de gestão. |
 | **Especialidades** | .NET, C#, Node.js, React, Azure, AWS, Kafka, SQL, NoSQL e Docker. |
 | **Projetos** | BatteryBar, Homevault e Rhythmia, com imagens e links para os repositórios. |
+| **Freelas** | Demonstrações de landing pages e bots para Discord. |
 | **Contato** | LinkedIn, GitHub, e-mail e currículos localizados. |
 
 ## Recursos

@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test src/data/drawingRules.test.mjs",
+    "test": "node --test src/data/careerScale.test.mjs",
     "check": "npm test && npm run build"
   },
   "repository": {

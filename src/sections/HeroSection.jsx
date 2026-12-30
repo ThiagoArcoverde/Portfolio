@@ -1,7 +1,6 @@
 import { Download } from 'lucide-react'
-import { TransactionFlow } from '../components/TransactionFlow'
 
-export function HeroSection({ content, flow, resume }) {
+export function HeroSection({ content, resume }) {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-inner section-wrap">
@@ -21,7 +20,6 @@ export function HeroSection({ content, flow, resume }) {
           </div>
         </div>
       </div>
-      <TransactionFlow content={flow} />
     </section>
   )
 }

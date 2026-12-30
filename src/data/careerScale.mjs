@@ -1,23 +1,3 @@
-// Pure rules behind the transaction drawing, kept apart from rendering so they can be tested.
-export const LANES = 3
-export const MAX_IN_FLIGHT = 9
-export const LAUNCH_INTERVAL = 420
-
-// One in every four transactions goes to review, starting with the third.
-export function createTransaction(id, delay = 0) {
-  return { id, lane: id % LANES, flagged: id % 4 === 2, delay }
-}
-
-export function addResult(totals, flagged) {
-  const key = flagged ? 'review' : 'approved'
-  return { ...totals, [key]: totals[key] + 1 }
-}
-
-// Keeps rapid clicks from stacking transactions on top of each other.
-export function nextLaunch(now, previousLaunch) {
-  return Math.max(now, previousLaunch + LAUNCH_INTERVAL)
-}
-
 const toMonths = (date) => {
   const [year, month] = date.split('-').map(Number)
   return year * 12 + month - 1

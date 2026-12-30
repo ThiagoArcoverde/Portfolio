@@ -60,16 +60,73 @@ const portuguese = {
       { href: '#contato', label: 'Contato' },
     ],
   },
-  flow: {
-    description: 'Desenho de como um pagamento é analisado: ele entra, espera na fila, passa por uma análise e então é aprovado ou vai para revisão.',
-    payment: 'Pagamento',
-    queue: 'Fila',
-    check: 'Análise',
-    decision: 'É seguro?',
-    approved: 'Aprovados',
-    review: 'Em revisão',
-    action: 'Enviar pagamento',
-    caption: 'Cada pagamento é analisado antes de ser aprovado, e o que parece suspeito vai para revisão. É esse tipo de sistema que eu desenvolvo.',
+  freelance: {
+    heading: 'Também faço freelas.',
+    intro: 'Fora do trabalho, crio landing pages e bots, com especialização em Discord. Escolha um exemplo para ver como funciona.',
+    pickerLabel: 'Escolher exemplo',
+    pages: {
+      title: 'Landing pages',
+      description: 'Exemplo de landing page.',
+      notice: 'Novo contato recebido',
+      options: [
+        {
+          id: 'cafe',
+          label: 'Café',
+          name: 'Café da Esquina',
+          headline: 'Café fresco, todo dia.',
+          text: 'Peça antes e retire no balcão.',
+          button: 'Fazer pedido',
+        },
+        {
+          id: 'gym',
+          label: 'Academia',
+          name: 'Academia Força',
+          headline: 'Seu primeiro treino é aqui.',
+          text: 'Marque uma aula e conheça o espaço.',
+          button: 'Marcar aula',
+        },
+        {
+          id: 'pet',
+          label: 'Pet shop',
+          name: 'Pet Feliz',
+          headline: 'Banho com hora marcada.',
+          text: 'Escolha o dia e traga seu pet.',
+          button: 'Agendar banho',
+        },
+      ],
+    },
+    bots: {
+      title: 'Bots para Discord',
+      channel: 'comunidade',
+      name: 'Seu bot',
+      input: 'Conversar em #comunidade',
+      options: [
+        {
+          id: 'event',
+          label: 'Lembrete',
+          question: 'Que horas começa o evento?',
+          title: 'Hoje, às 20h',
+          answer: 'Quer que eu avise 10 minutos antes?',
+          choices: ['Quero o aviso', 'Agora não'],
+        },
+        {
+          id: 'welcome',
+          label: 'Boas-vindas',
+          question: 'Oi, acabei de chegar!',
+          title: 'Boas-vindas, Ana!',
+          answer: 'Escolha o que você curte para abrir os canais.',
+          choices: ['Jogos', 'Música', 'Estudos'],
+        },
+        {
+          id: 'raffle',
+          label: 'Sorteio',
+          question: 'Ainda dá para entrar no sorteio?',
+          title: 'Dá sim, até meia-noite',
+          answer: 'É só tocar no botão para participar.',
+          choices: ['Participar'],
+        },
+      ],
+    },
   },
   hero: {
     greeting: 'Olá, me chamo',
@@ -96,7 +153,7 @@ const portuguese = {
   },
   contact: {
     heading: 'Vamos conversar',
-    intro: 'Quer conversar sobre produtos, APIs ou oportunidades? Escolha um caminho e me escreva.',
+    intro: 'Quer falar sobre uma vaga ou um projeto? Me escreva por e-mail.',
     resumeLabel: 'Baixar currículo',
     resumeHref: portugueseResume,
     resumeFileName: 'curriculo-thiago-arcoverde-pt-br.pdf',
@@ -127,16 +184,73 @@ const english = {
       { href: '#contato', label: 'Contact' },
     ],
   },
-  flow: {
-    description: 'Drawing of how a payment is screened: it comes in, waits in a queue, goes through a check, and is then approved or sent to review.',
-    payment: 'Payment',
-    queue: 'Queue',
-    check: 'Check',
-    decision: 'Is it safe?',
-    approved: 'Approved',
-    review: 'In review',
-    action: 'Send payment',
-    caption: 'Every payment is checked before it is approved, and anything suspicious goes to review. This is the kind of system I build.',
+  freelance: {
+    heading: 'I also freelance.',
+    intro: 'Outside my job, I build landing pages and bots, specializing in Discord. Pick an example to see how it works.',
+    pickerLabel: 'Choose an example',
+    pages: {
+      title: 'Landing pages',
+      description: 'Landing page example.',
+      notice: 'New contact received',
+      options: [
+        {
+          id: 'cafe',
+          label: 'Café',
+          name: 'Corner Café',
+          headline: 'Fresh coffee, every day.',
+          text: 'Order ahead and pick it up.',
+          button: 'Place order',
+        },
+        {
+          id: 'gym',
+          label: 'Gym',
+          name: 'Strong Gym',
+          headline: 'Your first workout starts here.',
+          text: 'Book a class and see the space.',
+          button: 'Book a class',
+        },
+        {
+          id: 'pet',
+          label: 'Pet shop',
+          name: 'Happy Pet',
+          headline: 'Grooming, by appointment.',
+          text: 'Pick a day and bring your pet.',
+          button: 'Book grooming',
+        },
+      ],
+    },
+    bots: {
+      title: 'Discord bots',
+      channel: 'community',
+      name: 'Your bot',
+      input: 'Message #community',
+      options: [
+        {
+          id: 'event',
+          label: 'Reminder',
+          question: 'What time does the event start?',
+          title: 'Today, at 8 pm',
+          answer: 'Want me to remind you 10 minutes before?',
+          choices: ['Remind me', 'Not now'],
+        },
+        {
+          id: 'welcome',
+          label: 'Welcome',
+          question: 'Hi, I just got here!',
+          title: 'Welcome, Ana!',
+          answer: 'Pick what you like to unlock the channels.',
+          choices: ['Games', 'Music', 'Study'],
+        },
+        {
+          id: 'raffle',
+          label: 'Raffle',
+          question: 'Can I still join the raffle?',
+          title: 'Yes, until midnight',
+          answer: 'Just tap the button to join.',
+          choices: ['Join'],
+        },
+      ],
+    },
   },
   hero: {
     greeting: "Hello, I'm",
@@ -163,7 +277,7 @@ const english = {
   },
   contact: {
     heading: "Let's talk",
-    intro: 'Want to talk about products, APIs, or opportunities? Choose a path and get in touch.',
+    intro: 'Want to talk about a role or a project? Send me an email.',
     resumeLabel: 'Download resume',
     resumeHref: englishResume,
     resumeFileName: 'curriculo-thiago-arcoverde-en.pdf',
@@ -194,16 +308,73 @@ const spanish = {
       { href: '#contato', label: 'Contacto' },
     ],
   },
-  flow: {
-    description: 'Dibujo de cómo se analiza un pago: entra, espera en la fila, pasa por un análisis y luego se aprueba o va a revisión.',
-    payment: 'Pago',
-    queue: 'Fila',
-    check: 'Análisis',
-    decision: '¿Es seguro?',
-    approved: 'Aprobados',
-    review: 'En revisión',
-    action: 'Enviar pago',
-    caption: 'Cada pago se analiza antes de aprobarse, y lo que parece sospechoso va a revisión. Ese es el tipo de sistema que desarrollo.',
+  freelance: {
+    heading: 'También hago proyectos freelance.',
+    intro: 'Fuera del trabajo, creo landing pages y bots, con especialización en Discord. Elige un ejemplo para ver cómo funciona.',
+    pickerLabel: 'Elegir ejemplo',
+    pages: {
+      title: 'Landing pages',
+      description: 'Ejemplo de landing page.',
+      notice: 'Nuevo contacto recibido',
+      options: [
+        {
+          id: 'cafe',
+          label: 'Café',
+          name: 'Café de la Esquina',
+          headline: 'Café fresco, todos los días.',
+          text: 'Pide antes y recoge en barra.',
+          button: 'Hacer pedido',
+        },
+        {
+          id: 'gym',
+          label: 'Gimnasio',
+          name: 'Gimnasio Fuerza',
+          headline: 'Tu primer entreno es aquí.',
+          text: 'Reserva una clase y conoce el lugar.',
+          button: 'Reservar clase',
+        },
+        {
+          id: 'pet',
+          label: 'Mascotas',
+          name: 'Mascota Feliz',
+          headline: 'Baño con cita previa.',
+          text: 'Elige el día y trae a tu mascota.',
+          button: 'Reservar baño',
+        },
+      ],
+    },
+    bots: {
+      title: 'Bots para Discord',
+      channel: 'comunidad',
+      name: 'Tu bot',
+      input: 'Conversar en #comunidad',
+      options: [
+        {
+          id: 'event',
+          label: 'Aviso',
+          question: '¿A qué hora empieza el evento?',
+          title: 'Hoy, a las 20 h',
+          answer: '¿Quieres que te avise 10 minutos antes?',
+          choices: ['Sí, avísame', 'Ahora no'],
+        },
+        {
+          id: 'welcome',
+          label: 'Bienvenida',
+          question: '¡Hola, acabo de llegar!',
+          title: '¡Hola, Ana!',
+          answer: 'Elige lo que te gusta para abrir los canales.',
+          choices: ['Juegos', 'Música', 'Estudio'],
+        },
+        {
+          id: 'raffle',
+          label: 'Sorteo',
+          question: '¿Aún puedo entrar en el sorteo?',
+          title: 'Sí, hasta medianoche',
+          answer: 'Solo toca el botón para participar.',
+          choices: ['Participar'],
+        },
+      ],
+    },
   },
   hero: {
     greeting: 'Hola, soy',
@@ -230,7 +401,7 @@ const spanish = {
   },
   contact: {
     heading: 'Hablemos',
-    intro: '¿Quieres hablar sobre productos, APIs u oportunidades? Elige un camino y escríbeme.',
+    intro: '¿Quieres hablar sobre una vacante o un proyecto? Escríbeme por correo.',
     resumeLabel: 'Descargar currículum',
     resumeHref: spanishResume,
     resumeFileName: 'curriculo-thiago-arcoverde-es.pdf',
@@ -256,6 +427,7 @@ export function getInitialLanguage() {
 
   const savedLanguage = readPreference('portfolio-language')
   if (savedLanguage === 'pt-BR' || savedLanguage === 'en' || savedLanguage === 'es') return savedLanguage
-  if (window.navigator.language.toLowerCase().startsWith('es')) return 'es'
-  return window.navigator.language.toLowerCase().startsWith('en') ? 'en' : 'pt-BR'
+  const browserLanguage = window.navigator.language.toLowerCase()
+  if (browserLanguage.startsWith('pt')) return 'pt-BR'
+  return browserLanguage.startsWith('es') ? 'es' : 'en'
 }

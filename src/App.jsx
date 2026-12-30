@@ -4,6 +4,7 @@ import { SiteHeader } from './components/SiteHeader'
 import { ContactSection } from './sections/ContactSection'
 import { ExperienceSection } from './sections/ExperienceSection'
 import { ExpertiseSection } from './sections/ExpertiseSection'
+import { FreelanceSection } from './sections/FreelanceSection'
 import { HeroSection } from './sections/HeroSection'
 import { ProjectsSection } from './sections/ProjectsSection'
 import { getInitialLanguage, locales } from './data/locales'
@@ -60,10 +61,11 @@ function App() {
     <div className={`site-shell${isThemeTransitioning ? ' theme-transition' : ''}`} data-theme={theme}>
       <SiteHeader theme={theme} onToggleTheme={toggleTheme} language={language} onChangeLanguage={changeLanguage} content={content.header} />
       <main id="top">
-        <HeroSection content={content.hero} flow={content.flow} resume={content.contact} />
+        <HeroSection content={content.hero} resume={content.contact} />
         <ProjectsSection content={content.projects} projects={content.featuredProjects} theme={theme} />
         <ExperienceSection content={content.experience} experiences={content.experiences} spans={careerSpans} />
         <ExpertiseSection content={content.expertise} technologies={content.technologies} usage={technologyUsage} lead={leadTechnologies} />
+        <FreelanceSection content={content.freelance} />
         <ContactSection content={content.contact} />
       </main>
       <SiteFooter />

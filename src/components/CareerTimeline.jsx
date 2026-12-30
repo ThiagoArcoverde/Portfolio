@@ -1,4 +1,4 @@
-import { scaleCareer } from '../data/drawingRules.mjs'
+import { scaleCareer } from '../data/careerScale.mjs'
 
 // Decorative: the same dates are written in the list below it.
 export function CareerTimeline({ spans }) {
