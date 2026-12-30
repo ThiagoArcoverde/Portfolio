@@ -114,16 +114,16 @@ h3 { font-size: 1.7rem; }
 .flow { margin-top: clamp(28px, 4vw, 52px); }
 .flow-drawing { display: block; height: auto; overflow: visible; }
 .flow-route path { fill: none; stroke: var(--control-border); stroke-width: 1.5; }
-.flow-node > *, .flow-node g > * { fill: var(--surface); stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.flow-node > path, .flow-node .flow-slot { fill: none; }
-.flow-node .flow-slot { stroke: var(--line); }
+.flow-node > * { fill: var(--surface); stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.flow-node > path { fill: none; }
+.flow-node .flow-stream { stroke: var(--line); stroke-width: 7; stroke-dasharray: 9 17; }
 .flow-node .flow-worker { fill: none; stroke: var(--muted); stroke-dasharray: 5 6; }
 .flow-node.flow-sink-approved > * { stroke: var(--approved); }
 .flow-node.flow-sink-review > * { stroke: var(--accent); }
 .flow-node.flow-sink-review > path { fill: var(--accent); }
 .flow-label { fill: var(--muted); font-family: var(--mono); font-size: 18px; }
 .flow-total { fill: var(--ink); font-family: var(--serif); font-size: 30px; }
-.flow-active { fill: var(--ink); opacity: 0.28; }
+.flow-active { fill: var(--accent); opacity: 0.32; }
 .flow-active[hidden] { display: none; }
 .flow-dot { fill: var(--ink); }
 .flow-dot-halo { opacity: 0.22; }
@@ -249,6 +249,10 @@ h3 { font-size: 1.7rem; }
   .project-batterybar .project-image { display: none; }
   .project-window { width: 100%; margin: 0; }
   .contact-email { width: 100%; padding-inline: 14px; font-size: 1rem; }
+}
+
+@media (max-width: 400px) {
+  .technology-list { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
