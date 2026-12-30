@@ -116,19 +116,20 @@ h3 { font-size: 1.7rem; }
 .flow-route path { fill: none; stroke: var(--control-border); stroke-width: 1.5; }
 .flow-node > * { fill: var(--surface); stroke: var(--ink); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .flow-node > path { fill: none; }
-.flow-node .flow-stream { stroke: var(--line); stroke-width: 7; stroke-dasharray: 9 17; }
-.flow-node .flow-worker { fill: none; stroke: var(--muted); stroke-dasharray: 5 6; }
+.flow-node .flow-stream { stroke: var(--line); stroke-width: 9; stroke-dasharray: 0 34; }
 .flow-node.flow-sink-approved > * { stroke: var(--approved); }
 .flow-node.flow-sink-review > * { stroke: var(--accent); }
 .flow-node.flow-sink-review > path { fill: var(--accent); }
-.flow-label { fill: var(--muted); font-family: var(--mono); font-size: 18px; }
+.flow-label { fill: var(--muted); font-size: 19px; }
 .flow-total { fill: var(--ink); font-family: var(--serif); font-size: 30px; }
 .flow-active { fill: var(--accent); opacity: 0.32; }
 .flow-active[hidden] { display: none; }
 .flow-dot { fill: var(--ink); }
-.flow-dot-halo { opacity: 0.22; }
+.flow-dot text { fill: var(--paper); font-size: 17px; font-weight: 700; }
+.flow-question { fill: var(--ink); font-family: var(--serif); font-size: 30px; }
 .flow-dot.is-approved.is-decided { fill: var(--approved); }
 .flow-dot.is-flagged.is-decided { fill: var(--accent); }
+.flow-caption span { max-width: 68ch; }
 .flow-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 16px; color: var(--muted); font-size: 0.95rem; }
 .flow-caption .button { color: var(--ink); }
 

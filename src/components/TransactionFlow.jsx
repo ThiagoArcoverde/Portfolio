@@ -7,44 +7,44 @@ const OPENING_EVENTS = 4
 // The same system drawn twice: across the page on desktop, down the page on phones.
 const wide = {
   viewBox: '132 40 1240 236',
-  nodes: { api: [170, 160], queue: [520, 160], worker: [840, 160], rule: [1030, 160], approved: [1206, 76], review: [1206, 246] },
+  nodes: { payment: [170, 160], queue: [520, 160], check: [840, 160], decision: [1030, 160], approved: [1206, 76], review: [1206, 246] },
   channel: { x: 390, y: 112, width: 260, height: 96, rx: 48 },
-  streams: [134, 160, 186].map((y) => `M428 ${y}H612`),
+  streams: [132, 160, 188].map((y) => `M452 ${y}H590`),
   path: (lane, flagged) => {
-    const y = [134, 160, 186][lane]
+    const y = [132, 160, 188][lane]
     const end = flagged ? 246 : 76
     return `M-1600 160H390C410 160 410 ${y} 430 ${y}H610C630 ${y} 630 160 650 160H1030C1120 160 1100 ${end} 1176 ${end}H1206`
   },
   start: 1500,
   isDecided: (point) => point.x >= 1030,
-  labels: { api: [170, 238], queue: [520, 238], worker: [840, 238], rule: [1030, 238], approved: [1256, 70], review: [1256, 240] },
+  labels: { payment: [132, 238], queue: [520, 238], check: [840, 238], decision: [1030, 238], approved: [1256, 70], review: [1256, 240] },
   sinkAnchor: 'start',
 }
 
 const tall = {
   viewBox: '0 0 350 560',
-  nodes: { api: [175, 48], queue: [175, 190], worker: [175, 318], rule: [175, 400], approved: [88, 486], review: [262, 486] },
+  nodes: { payment: [175, 48], queue: [175, 190], check: [175, 318], decision: [175, 400], approved: [88, 486], review: [262, 486] },
   channel: { x: 127, y: 118, width: 96, height: 144, rx: 48 },
-  streams: [149, 175, 201].map((x) => `M${x} 152V228`),
+  streams: [147, 175, 203].map((x) => `M${x} 158V226`),
   path: (lane, flagged) => {
-    const x = [149, 175, 201][lane]
+    const x = [147, 175, 203][lane]
     const end = flagged ? 262 : 88
     return `M175 0V118C175 135 ${x} 135 ${x} 154V226C${x} 245 175 245 175 262V400C175 450 ${end} 430 ${end} 486`
   },
   start: 0,
   isDecided: (point) => point.y >= 400,
-  labels: { api: [222, 53], queue: [234, 195], worker: [222, 323], rule: [222, 405], approved: [88, 536], review: [262, 536] },
+  labels: { payment: [222, 53], queue: [234, 195], check: [222, 323], decision: [222, 405], approved: [88, 536], review: [262, 536] },
   sinkAnchor: 'middle',
 }
 
 // The part of the system a transaction is passing through, lit while it is there.
 function findActivePart(layout, point) {
-  const { api, worker, rule } = layout.nodes
+  const { payment, check, decision } = layout.nodes
   const isNear = ([x, y], distance) => Math.hypot(point.x - x, point.y - y) < distance
 
-  if (isNear(api, 38)) return { x: api[0] - 38, y: api[1] - 34, width: 76, height: 68, rx: 10 }
-  if (isNear(worker, 34)) return { x: worker[0] - 34, y: worker[1] - 34, width: 68, height: 68, rx: 34 }
-  if (isNear(rule, 32)) return { x: rule[0] - 23, y: rule[1] - 23, width: 46, height: 46, rx: 5, transform: `rotate(45 ${rule[0]} ${rule[1]})` }
+  if (isNear(payment, 38)) return { x: payment[0] - 38, y: payment[1] - 34, width: 76, height: 68, rx: 10 }
+  if (isNear(check, 34)) return { x: check[0] - 34, y: check[1] - 34, width: 68, height: 68, rx: 34 }
+  if (isNear(decision, 32)) return { x: decision[0] - 23, y: decision[1] - 23, width: 46, height: 46, rx: 5, transform: `rotate(45 ${decision[0]} ${decision[1]})` }
   return null
 }
 
@@ -100,8 +100,8 @@ function Transaction({ transaction, layout, onArrive }) {
       <path ref={pathRef} d={layout.path(lane, flagged)} fill="none" />
       <rect ref={partRef} className="flow-active" />
       <g ref={dotRef} className={`flow-dot ${flagged ? 'is-flagged' : 'is-approved'}`}>
-        <circle className="flow-dot-halo" r="15" />
-        <circle r="7" />
+        <circle r="13" />
+        <text y="6" textAnchor="middle" aria-hidden="true">$</text>
       </g>
     </>
   )
@@ -146,7 +146,7 @@ export function TransactionFlow({ content }) {
   const isFull = inFlight.length >= MAX_IN_FLIGHT
 
   const label = (name, text) => (
-    <text x={labels[name][0]} y={labels[name][1]} textAnchor={isTall && name !== 'approved' && name !== 'review' ? 'start' : 'middle'}>{text}</text>
+    <text x={labels[name][0]} y={labels[name][1]} textAnchor={isTall || name === 'payment' ? 'start' : 'middle'}>{text}</text>
   )
   const sinkLabel = (name, text) => (
     <text x={labels[name][0]} y={labels[name][1]} textAnchor={layout.sinkAnchor}>
@@ -164,14 +164,17 @@ export function TransactionFlow({ content }) {
           <path d={layout.path(1, true)} />
         </g>
         <g className="flow-node">
-          <rect x={nodes.api[0] - 38} y={nodes.api[1] - 34} width="76" height="68" rx="10" />
-          <path d={`M${nodes.api[0] - 9} ${nodes.api[1] - 13}l-13 13 13 13M${nodes.api[0] + 9} ${nodes.api[1] - 13}l13 13-13 13`} />
+          <rect x={nodes.payment[0] - 38} y={nodes.payment[1] - 34} width="76" height="68" rx="10" />
+          <rect x={nodes.payment[0] - 23} y={nodes.payment[1] - 16} width="46" height="32" rx="5" />
+          <path d={`M${nodes.payment[0] - 23} ${nodes.payment[1] - 5}h46M${nodes.payment[0] - 15} ${nodes.payment[1] + 7}h12`} />
           <rect {...layout.channel} />
           {layout.streams.map((stream) => <path className="flow-stream" d={stream} key={stream} />)}
-          <circle cx={nodes.worker[0]} cy={nodes.worker[1]} r="34" />
-          <circle className="flow-worker" cx={nodes.worker[0]} cy={nodes.worker[1]} r="21" />
-          <rect x={nodes.rule[0] - 23} y={nodes.rule[1] - 23} width="46" height="46" rx="5" transform={`rotate(45 ${nodes.rule[0]} ${nodes.rule[1]})`} />
+          <circle cx={nodes.check[0]} cy={nodes.check[1]} r="34" />
+          <circle cx={nodes.check[0] - 3} cy={nodes.check[1] - 3} r="11" />
+          <path d={`M${nodes.check[0] + 5} ${nodes.check[1] + 5}l10 10`} />
+          <rect x={nodes.decision[0] - 23} y={nodes.decision[1] - 23} width="46" height="46" rx="5" transform={`rotate(45 ${nodes.decision[0]} ${nodes.decision[1]})`} />
         </g>
+        <text className="flow-question" x={nodes.decision[0]} y={nodes.decision[1] + 10} textAnchor="middle" aria-hidden="true">?</text>
         {inFlight.map((transaction) => (
           <Transaction key={`${transaction.id}-${isTall}`} transaction={transaction} layout={layout} onArrive={arrive} />
         ))}
@@ -184,10 +187,10 @@ export function TransactionFlow({ content }) {
           <path d={`M${nodes.review[0] - 7} ${nodes.review[1] + 14}v-28h17l-5 7 5 7h-17`} />
         </g>
         <g className="flow-label" aria-hidden="true">
-          {label('api', 'API')}
-          {label('queue', 'Kafka')}
-          {label('worker', 'Worker')}
-          {label('rule', content.rule)}
+          {label('payment', content.payment)}
+          {label('queue', content.queue)}
+          {label('check', content.check)}
+          {label('decision', content.decision)}
           {sinkLabel('approved', content.approved)}
           {sinkLabel('review', content.review)}
         </g>
