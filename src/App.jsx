@@ -60,7 +60,7 @@ function App() {
     <div className={`site-shell${isThemeTransitioning ? ' theme-transition' : ''}`} data-theme={theme}>
       <SiteHeader theme={theme} onToggleTheme={toggleTheme} language={language} onChangeLanguage={changeLanguage} content={content.header} />
       <main id="top">
-        <HeroSection content={content.hero} flow={content.flow} resume={content.contact} />
+        <HeroSection content={content.hero} story={content.story} resume={content.contact} />
         <ProjectsSection content={content.projects} projects={content.featuredProjects} theme={theme} />
         <ExperienceSection content={content.experience} experiences={content.experiences} spans={careerSpans} />
         <ExpertiseSection content={content.expertise} technologies={content.technologies} usage={technologyUsage} lead={leadTechnologies} />

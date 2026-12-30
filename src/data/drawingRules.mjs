@@ -1,21 +1,24 @@
-// Pure rules behind the transaction drawing, kept apart from rendering so they can be tested.
-export const LANES = 3
-export const MAX_IN_FLIGHT = 9
-export const LAUNCH_INTERVAL = 420
+// Pure rules behind the drawings, kept apart from rendering so they can be tested.
 
-// One in every four transactions goes to review, starting with the third.
-export function createTransaction(id, delay = 0) {
-  return { id, lane: id % LANES, flagged: id % 4 === 2, delay }
+// Steps of the payment story: 0 waiting, 1 paying, 2 on the way to the check,
+// 3 to 5 one check at a time, 6 the outcome.
+export const FINAL_STEP = 6
+export const STEP_DURATIONS = { 1: 900, 2: 1000, 3: 750, 4: 750, 5: 850 }
+const FIRST_CHECK_STEP = 3
+const CHECK_RESULTS = {
+  normal: ['ok', 'ok', 'ok'],
+  suspicious: ['ok', 'alert', 'alert'],
 }
 
-export function addResult(totals, flagged) {
-  const key = flagged ? 'review' : 'approved'
-  return { ...totals, [key]: totals[key] + 1 }
-}
+export function describeScene(kind, step) {
+  const isApproved = !CHECK_RESULTS[kind].includes('alert')
+  const isOver = step === FINAL_STEP
+  const checks = CHECK_RESULTS[kind].map((result, index) => (step >= FIRST_CHECK_STEP + index ? result : 'waiting'))
 
-// Keeps rapid clicks from stacking transactions on top of each other.
-export function nextLaunch(now, previousLaunch) {
-  return Math.max(now, previousLaunch + LAUNCH_INTERVAL)
+  if (step < 2) return { place: 'phone', checks, outcome: null, message: 'paying', activeStage: 1 }
+  if (!isOver) return { place: 'check', checks, outcome: null, message: 'checking', activeStage: 2 }
+  if (isApproved) return { place: 'store', checks, outcome: 'approved', message: 'approved', activeStage: 3 }
+  return { place: 'check', checks, outcome: 'held', message: 'held', activeStage: 2 }
 }
 
 const toMonths = (date) => {

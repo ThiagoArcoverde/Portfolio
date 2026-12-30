@@ -1,20 +1,24 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { addResult, createTransaction, LAUNCH_INTERVAL, nextLaunch, scaleCareer } from './drawingRules.mjs'
+import { describeScene, FINAL_STEP, scaleCareer, STEP_DURATIONS } from './drawingRules.mjs'
 
-test('the four opening transactions end as three approved and one in review', () => {
-  const totals = [0, 1, 2, 3].map((id) => createTransaction(id))
-    .reduce((current, { flagged }) => addResult(current, flagged), { approved: 0, review: 0 })
-  assert.deepEqual(totals, { approved: 3, review: 1 })
+test('a normal payment passes every check and reaches the store', () => {
+  const { place, checks, outcome } = describeScene('normal', FINAL_STEP)
+  assert.deepEqual({ place, checks, outcome }, { place: 'store', checks: ['ok', 'ok', 'ok'], outcome: 'approved' })
 })
 
-test('transactions rotate through the three lanes', () => {
-  assert.deepEqual([0, 1, 2, 3].map((id) => createTransaction(id).lane), [0, 1, 2, 0])
+test('a suspicious payment is held at the check', () => {
+  const { place, checks, outcome } = describeScene('suspicious', FINAL_STEP)
+  assert.deepEqual({ place, checks, outcome }, { place: 'check', checks: ['ok', 'alert', 'alert'], outcome: 'held' })
 })
 
-test('rapid clicks are spaced out and late clicks leave at once', () => {
-  assert.equal(nextLaunch(1000, 900), 900 + LAUNCH_INTERVAL)
-  assert.equal(nextLaunch(5000, 900), 5000)
+test('checks are revealed one at a time and never before the money arrives', () => {
+  assert.deepEqual(describeScene('normal', 2).checks, ['waiting', 'waiting', 'waiting'])
+  assert.deepEqual(describeScene('normal', 3).checks, ['ok', 'waiting', 'waiting'])
+})
+
+test('every step before the last one has a duration', () => {
+  for (let step = 1; step < FINAL_STEP; step += 1) assert.ok(STEP_DURATIONS[step] > 0)
 })
 
 test('career segments are proportional to their duration', () => {
