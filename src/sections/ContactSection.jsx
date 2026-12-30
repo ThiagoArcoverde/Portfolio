@@ -1,11 +1,11 @@
 import { Arrow } from '../components/Arrow'
-import { ContactDrips } from '../components/ContactDrips'
+import { Drips } from '../components/Drips'
 import { Download, Mail } from 'lucide-react'
 
 export function ContactSection({ content }) {
   return (
     <section className="contact-section" id="contato" aria-labelledby="contact-title">
-      <ContactDrips />
+      <Drips />
       <div className="section-wrap">
         <h2 id="contact-title">{content.heading}</h2>
         <div className="contact-inner">
