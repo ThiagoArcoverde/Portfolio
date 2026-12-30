@@ -215,18 +215,20 @@ h3 { font-size: 1.45rem; }
 .cup-crema { fill: #b8783f; }
 .cup-black { fill: #4a2716; }
 .cup-vessel { transform-origin: 240px 436px; animation: cup-settle 900ms ease-out 560ms; }
-.cup-coffee { transform-origin: 240px 285px; animation: cup-fill 1750ms cubic-bezier(0.3, 0.6, 0.5, 1) 560ms backwards; }
-.cup-pour { fill: none; stroke: #6b3b24; stroke-width: 15; stroke-linecap: round; stroke-dasharray: 100 300; stroke-dashoffset: -101; transform-origin: 240px 262px; animation: cup-pour 2200ms linear 250ms, cup-wobble 260ms ease-in-out 250ms 8 alternate; }
+.cup-coffee { transform-origin: 240px 285px; animation: cup-fill 1730ms var(--pouring) 540ms backwards; }
+.cup-pour { fill: none; stroke: #6b3b24; stroke-width: 15; stroke-linecap: round; stroke-dasharray: 0 400; opacity: 0; transform-origin: 240px 262px; animation: cup-pour 2400ms linear 200ms, cup-wobble 260ms ease-in-out 200ms 9 alternate; }
 .site-shell:not([data-theme='light']) .cup-pour { stroke: #9a5c34; }
-.cup-ripple { fill: none; stroke: #c98a52; stroke-width: 3; opacity: 0; transform-origin: 240px 262px; animation: cup-ripple 900ms ease-out calc(620ms + var(--order) * 480ms); }
-.cup-swirl { fill: none; stroke: #b8783f; stroke-width: 11; stroke-linecap: round; opacity: 0.26; stroke-dasharray: 100 100; animation: cup-swirl 1500ms ease-out 2100ms backwards; }
-.cup-splash { fill: #8a5230; opacity: 0; animation: cup-splash 620ms linear calc(600ms + var(--order) * 270ms); }
+.cup-ripple { fill: none; stroke: #c98a52; stroke-width: 3; opacity: 0; transform-origin: 240px 262px; animation: cup-ripple 900ms ease-out calc(1000ms + var(--order) * 330ms); }
+.cup-swirl { fill: none; stroke: #b8783f; stroke-width: 11; stroke-linecap: round; opacity: 0.26; stroke-dasharray: 100 100; animation: cup-swirl 1500ms ease-out 2300ms backwards; }
+.cup-splash { fill: #8a5230; opacity: 0; animation: cup-splash 620ms linear calc(1150ms + var(--order) * 230ms); }
 .cup-steam g { animation: cup-steam 6300ms linear calc(2000ms + var(--order) * 700ms) infinite backwards; }
 .cup-steam text { fill: var(--accent); font-family: var(--mono); font-variant-ligatures: none; font-weight: 700; transform-box: fill-box; transform-origin: center; animation: cup-sway 1700ms ease-in-out calc(var(--order) * -430ms) infinite alternate; }
 .cup-steam g:nth-child(3n + 2) text { fill: var(--ink); }
 .cup-steam g:nth-child(3n) text { fill: var(--muted); }
 .cup-cursor { animation: cup-blink 1100ms steps(1) infinite; }
-.cup-scene { position: relative; }
+.cup-scene { --pouring: cubic-bezier(0.35, 0.5, 0.6, 1); position: relative; }
+.cup:focus-visible { outline: none; }
+.cup:focus-visible .cup-label { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
 .cup-pause { position: absolute; right: 0; bottom: 0; }
 .cup-label { display: inline-block; margin-top: 10px; padding-block: 10px; font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .cup:hover .cup-label { color: var(--ink); }
@@ -234,7 +236,14 @@ h3 { font-size: 1.45rem; }
 .bean path { fill: none; stroke: #2a140a; stroke-width: 2.5; stroke-linecap: round; }
 
 @keyframes cup-fill { from { transform: translateY(46px) scale(0.55); } }
-@keyframes cup-pour { from { stroke-dashoffset: 100; } 16% { stroke-dashoffset: 0; } 82% { stroke-dashoffset: 0; } to { stroke-dashoffset: -101; } }
+/* The dash is the visible part of the stream: it falls to the bottom of the cup, its end comes up
+   with the coffee (same timing as cup-fill), and then its top runs down. */
+@keyframes cup-pour {
+  from { opacity: 1; stroke-dasharray: 0 400; }
+  14% { opacity: 1; stroke-dasharray: 98.4 400; animation-timing-function: var(--pouring); }
+  86% { opacity: 1; stroke-dasharray: 90.9 400; stroke-dashoffset: 0; animation-timing-function: ease-in; }
+  to { opacity: 1; stroke-dasharray: 0 400; stroke-dashoffset: -90.9; }
+}
 @keyframes cup-wobble { from { transform: skewX(-0.7deg); } to { transform: skewX(0.7deg); } }
 @keyframes cup-settle { 25% { transform: scale(1.018, 0.976); } 55% { transform: scale(0.994, 1.008); } }
 @keyframes cup-ripple { from { opacity: 0.9; transform: scale(0.08); } to { opacity: 0; transform: none; } }
@@ -396,7 +405,7 @@ h3 { font-size: 1.45rem; }
   .hero-inner, .project-inner, .project-homevault .project-inner, .experience-item:first-child, .contact-inner { grid-template-columns: minmax(0, 1fr); }
   .hero-name { font-size: clamp(3.2rem, 17vw, 8rem); }
   .cup-scene { width: min(100%, 380px); margin: 20px auto 0; }
-  .cup svg { overflow: hidden; }
+  .cup svg { overflow: hidden; mask-image: linear-gradient(transparent, #000 14%); }
   .offers, .freelance-heading { grid-template-columns: minmax(0, 1fr); }
   .project-homevault .project-stage { order: 0; }
   .project-batterybar .project-inner { display: block; }

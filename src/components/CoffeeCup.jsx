@@ -40,6 +40,8 @@ export function CoffeeCup({ content }) {
         <svg viewBox="0 0 520 492" aria-hidden="true" key={servings}>
           <defs>
             <clipPath id="cup-inside"><ellipse cx="240" cy="250" rx="136" ry="35" /></clipPath>
+            {/* Everything above the rim plus the opening, so the stream goes behind the front edge. */}
+            <clipPath id="cup-mouth"><rect x="0" y="-600" width="520" height="850" /><ellipse cx="240" cy="250" rx="136" ry="35" /></clipPath>
           </defs>
           <ellipse className="cup-saucer" cx="240" cy="440" rx="212" ry="38" />
           <ellipse className="cup-saucer-well" cx="240" cy="433" rx="128" ry="19" />
@@ -59,7 +61,9 @@ export function CoffeeCup({ content }) {
               </g>
             </g>
           </g>
-          <path className="cup-pour" pathLength="100" d="M243-90C236 0 247 80 240 160S242 230 240 262" />
+          <g clipPath="url(#cup-mouth)">
+            <path className="cup-pour" pathLength="100" d="M243-420C236-300 246-200 241-90 236 0 247 80 240 160 236 210 242 262 240 330" />
+          </g>
           {splashes.map(([across, up], index) => <circle className="cup-splash" cx="240" cy="256" r={index % 2 ? 4 : 5.5} key={across} style={{ '--across': `${across}px`, '--up': `${up}px`, '--order': index }} />)}
           <g className="cup-steam">
             {steam.map((symbol, index) => (
