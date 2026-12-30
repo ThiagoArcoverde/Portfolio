@@ -37,7 +37,7 @@ const projects = [
     width: 1800,
     height: 600,
     hrefs: [`${github}/BatteryBar/releases/latest`, `${github}/BatteryBar`],
-    decisionHref: `${github}/BatteryBar/blob/HEAD/docs/architecture.md`,
+    decisionHref: `${github}/BatteryBar/blob/HEAD/src/BatteryBar.Core/Hid/HidPort.cs`,
   },
   {
     id: 'homevault',
@@ -78,7 +78,7 @@ export const portugueseProjectCopy = {
   batterybar: {
     role: 'Projeto individual, código aberto',
     description: 'Aplicativo para Windows que mostra a bateria de cada periférico sem fio na barra de tarefas e avisa quando está acabando. Lê Bluetooth, HID e protocolos de fabricantes, sem dependências de terceiros.',
-    decision: 'As regras não dependem do Windows: elas falam com os aparelhos por uma interface própria. Assim, testo cada protocolo sem precisar do mouse ou do headset na mão.',
+    decision: 'Os protocolos dos fabricantes ficam em um núcleo que não depende do Windows, atrás de uma interface HID. Assim, testo cada um deles sem o mouse ou o headset na mão.',
     alt: 'BatteryBar mostrando o nível de bateria de mouse, headset, teclado e controle',
     linkLabels: ['Baixar', 'Ver código'],
   },
@@ -91,7 +91,7 @@ export const portugueseProjectCopy = {
   },
   rhythmia: {
     role: 'Projeto individual',
-    description: 'Bot de Discord que consulta a API do osu! e transforma os dados de cada jogador em um card com radar de habilidades.',
+    description: 'Bot de Discord que consulta uma API com dados de jogadores de osu! e transforma cada perfil em um card com radar de habilidades.',
     decision: 'As consultas saem uma por vez, com cache e controle do limite da API. Se a cota acaba, o bot informa quanto falta em vez de insistir.',
     alt: 'Card do Rhythmia com radar de habilidades e as cinco melhores notas de um jogador de exemplo',
     linkLabels: ['Ver código'],
@@ -102,7 +102,7 @@ export const englishProjectCopy = {
   batterybar: {
     role: 'Solo project, open source',
     description: 'A Windows app that shows the battery of each wireless peripheral in the taskbar and warns you when one runs low. It reads Bluetooth, HID, and vendor protocols, with no third-party dependencies.',
-    decision: 'The rules do not depend on Windows: they talk to devices through their own interface. That lets me test each protocol without the mouse or headset at hand.',
+    decision: 'Vendor protocols live in a core with no Windows dependency, behind a HID interface. That lets me test them without the mouse or headset at hand.',
     alt: 'BatteryBar showing battery levels for a mouse, headset, keyboard, and controller',
     linkLabels: ['Download', 'View code'],
   },
@@ -115,7 +115,7 @@ export const englishProjectCopy = {
   },
   rhythmia: {
     role: 'Solo project',
-    description: "A Discord bot that queries the osu! API and turns each player's data into a card with a skill radar.",
+    description: "A Discord bot that queries an osu! player data API and turns each profile into a card with a skill radar.",
     decision: 'Requests go out one at a time, with caching and rate limit tracking. When the quota runs out, the bot says how long is left instead of retrying.',
     alt: 'Rhythmia card with a skill radar and the five best ratings of a sample player',
     linkLabels: ['View code'],
@@ -126,7 +126,7 @@ export const spanishProjectCopy = {
   batterybar: {
     role: 'Proyecto individual, código abierto',
     description: 'Aplicación para Windows que muestra la batería de cada periférico inalámbrico en la barra de tareas y avisa cuando se está agotando. Lee Bluetooth, HID y protocolos de fabricantes, sin dependencias de terceros.',
-    decision: 'Las reglas no dependen de Windows: hablan con los dispositivos mediante una interfaz propia. Así pruebo cada protocolo sin tener el ratón o los auriculares a mano.',
+    decision: 'Los protocolos de los fabricantes están en un núcleo que no depende de Windows, detrás de una interfaz HID. Así los pruebo sin tener el ratón o los auriculares a mano.',
     alt: 'BatteryBar mostrando el nivel de batería de ratón, auriculares, teclado y mando',
     linkLabels: ['Descargar', 'Ver código'],
   },
@@ -139,7 +139,7 @@ export const spanishProjectCopy = {
   },
   rhythmia: {
     role: 'Proyecto individual',
-    description: 'Bot de Discord que consulta la API de osu! y convierte los datos de cada jugador en una tarjeta con radar de habilidades.',
+    description: 'Bot de Discord que consulta una API con datos de jugadores de osu! y convierte cada perfil en una tarjeta con radar de habilidades.',
     decision: 'Las consultas salen de una en una, con caché y control del límite de la API. Si la cuota se agota, el bot dice cuánto falta en lugar de insistir.',
     alt: 'Tarjeta de Rhythmia con radar de habilidades y las cinco mejores notas de un jugador de ejemplo',
     linkLabels: ['Ver código'],
