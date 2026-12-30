@@ -6,17 +6,19 @@ import batteryDevicesLightEn from '../assets/projects/batterybar-devices-light-e
 import batteryDevicesLightPt from '../assets/projects/batterybar-devices-light-pt.webp'
 import batteryLightEn from '../assets/projects/batterybar-light-en.webp'
 import batteryLightPt from '../assets/projects/batterybar-light-pt.webp'
+import homevaultCompact from '../assets/projects/homevault-compact.webp'
 import homevaultImage from '../assets/projects/homevault.webp'
+import rhythmiaCompact from '../assets/projects/rhythmia-compact.webp'
 import rhythmiaImage from '../assets/projects/rhythmia.webp'
 
 const batteryImages = {
   en: {
-    dark: { src: batteryDarkEn, compactSrc: batteryDevicesDarkEn },
-    light: { src: batteryLightEn, compactSrc: batteryDevicesLightEn },
+    dark: { src: batteryDarkEn, windowSrc: batteryDevicesDarkEn },
+    light: { src: batteryLightEn, windowSrc: batteryDevicesLightEn },
   },
   pt: {
-    dark: { src: batteryDarkPt, compactSrc: batteryDevicesDarkPt },
-    light: { src: batteryLightPt, compactSrc: batteryDevicesLightPt },
+    dark: { src: batteryDarkPt, windowSrc: batteryDevicesDarkPt },
+    light: { src: batteryLightPt, windowSrc: batteryDevicesLightPt },
   },
 }
 
@@ -37,6 +39,7 @@ const projects = [
     title: 'Homevault',
     stack: ['.NET 10', 'EF Core', 'SQLite', 'React', 'TypeScript'],
     image: homevaultImage,
+    compact: { src: homevaultCompact, width: 726, height: 816 },
     width: 1440,
     height: 924,
     hrefs: [`${github}/homevault-api`, `${github}/homevault-web`],
@@ -46,6 +49,7 @@ const projects = [
     title: 'Rhythmia',
     stack: ['.NET 10', 'Discord.Net', 'SQLite', 'SkiaSharp'],
     image: rhythmiaImage,
+    compact: { src: rhythmiaCompact, width: 816, height: 826 },
     width: 1480,
     height: 950,
     hrefs: [`${github}/Rhythmia-Osu`],
@@ -74,7 +78,7 @@ export const portugueseProjectCopy = {
     role: 'Projeto individual',
     description: 'Painel para organizar a casa na rede local, com afazeres, lista de compras e clima. A API usa arquitetura hexagonal, testes automatizados e OpenAPI.',
     alt: 'Painel do Homevault com o progresso dos afazeres e a lista de tarefas da casa',
-    linkLabels: ['Ver API', 'Ver painel web'],
+    linkLabels: ['Código da API', 'Código do painel'],
   },
   rhythmia: {
     role: 'Projeto individual',
@@ -95,7 +99,7 @@ export const englishProjectCopy = {
     role: 'Solo project',
     description: 'A dashboard for running the house on the local network, with chores, a shopping list, and weather. The API uses hexagonal architecture, automated tests, and OpenAPI.',
     alt: 'Homevault dashboard with chore progress and the household task list',
-    linkLabels: ['View API', 'View web app'],
+    linkLabels: ['API code', 'Web app code'],
   },
   rhythmia: {
     role: 'Solo project',
@@ -116,7 +120,7 @@ export const spanishProjectCopy = {
     role: 'Proyecto individual',
     description: 'Panel para organizar la casa en la red local, con tareas, lista de compras y clima. La API usa arquitectura hexagonal, pruebas automatizadas y OpenAPI.',
     alt: 'Panel de Homevault con el progreso y la lista de tareas de la casa',
-    linkLabels: ['Ver API', 'Ver panel web'],
+    linkLabels: ['Código de la API', 'Código del panel'],
   },
   rhythmia: {
     role: 'Proyecto individual',

@@ -7,6 +7,7 @@ This is a static personal portfolio built with React and Vite and deployed to Gi
 ## Source Structure
 
 ```text
+public/         Files served as they are: favicon and social preview image
 src/
   assets/       Local optimized images, icons, and other static media
   components/   Reusable presentational UI shared by sections
@@ -29,7 +30,7 @@ Create a directory only when its first file belongs there. Avoid generic `utils`
 
 ## Guardrails
 
-- Build validation is mandatory: `npm run check` runs the production build and is required by the deployment workflow.
+- Build validation is mandatory: `npm run check` runs the unit tests and the production build and is required by the deployment workflow.
 - Accessibility is a release criterion: semantic structure, visible keyboard focus, adequate contrast, descriptive links, and `alt` text for informative images.
 - Responsive behavior is required for every section: validate at narrow mobile and desktop widths; no horizontal scrolling or clipped controls.
 - Add dependencies only when native React, CSS, or the existing toolchain cannot meet a current requirement. Record the reason in the pull request or change description.

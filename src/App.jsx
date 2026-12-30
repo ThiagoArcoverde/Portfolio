@@ -7,9 +7,11 @@ import { ExpertiseSection } from './sections/ExpertiseSection'
 import { HeroSection } from './sections/HeroSection'
 import { ProjectsSection } from './sections/ProjectsSection'
 import { getInitialLanguage, locales } from './data/locales'
+import { careerSpans, leadTechnologies, technologyUsage } from './data/portfolio'
+import { readPreference, savePreference } from './data/preferences'
 
 function getInitialTheme() {
-  const savedTheme = window.localStorage.getItem('portfolio-theme')
+  const savedTheme = readPreference('portfolio-theme')
   if (savedTheme === 'light' || savedTheme === 'dark') return savedTheme
   return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
 }
@@ -25,10 +27,12 @@ function App() {
 
   useEffect(() => {
     document.documentElement.lang = language
-  }, [language])
+    document.title = content.page.title
+    document.querySelector('meta[name="description"]').content = content.page.description
+  }, [language, content])
 
   useEffect(() => {
-    window.localStorage.setItem('portfolio-language', language)
+    savePreference('portfolio-language', language)
   }, [language])
 
   function toggleTheme() {
@@ -38,7 +42,7 @@ function App() {
 
     setTheme((currentTheme) => {
       const nextTheme = currentTheme === 'dark' ? 'light' : 'dark'
-      window.localStorage.setItem('portfolio-theme', nextTheme)
+      savePreference('portfolio-theme', nextTheme)
       return nextTheme
     })
   }
@@ -56,10 +60,10 @@ function App() {
     <div className={`site-shell${isThemeTransitioning ? ' theme-transition' : ''}`} data-theme={theme}>
       <SiteHeader theme={theme} onToggleTheme={toggleTheme} language={language} onChangeLanguage={changeLanguage} content={content.header} />
       <main id="top">
-        <HeroSection content={content.hero} terminal={content.terminal} resume={content.contact} />
+        <HeroSection content={content.hero} flow={content.flow} resume={content.contact} />
         <ProjectsSection content={content.projects} projects={content.featuredProjects} theme={theme} />
-        <ExperienceSection content={content.experience} experiences={content.experiences} />
-        <ExpertiseSection content={content.expertise} technologies={content.technologies} />
+        <ExperienceSection content={content.experience} experiences={content.experiences} spans={careerSpans} />
+        <ExpertiseSection content={content.expertise} technologies={content.technologies} usage={technologyUsage} lead={leadTechnologies} />
         <ContactSection content={content.contact} />
       </main>
       <SiteFooter />

@@ -2,13 +2,13 @@ export const technologies = [
   {
     number: '01',
     title: '.NET',
-    text: 'APIs robustas, serviços escaláveis e aplicações backend prontas para evoluir.',
+    text: 'APIs, workers e integrações em produção, e a base dos três projetos desta página.',
     category: 'BACKEND',
   },
   {
     number: '02',
     title: 'C#',
-    text: 'Linguagem principal para regras de negócio claras, tipagem forte e código sustentável.',
+    text: 'Minha linguagem principal, das regras de negócio à interface do BatteryBar no Windows.',
     category: 'LINGUAGEM',
   },
   {
@@ -20,25 +20,25 @@ export const technologies = [
   {
     number: '04',
     title: 'React',
-    text: 'Interfaces componentizadas, acessíveis e conectadas às necessidades do produto.',
+    text: 'O painel web do Homevault e este site.',
     category: 'FRONTEND',
   },
   {
     number: '05',
     title: 'Azure & AWS',
-    text: 'Cloud, deploy e infraestrutura preparados para entregar disponibilidade e escala.',
+    text: 'A nuvem dos sistemas em que trabalho, da homologação ao deploy em produção.',
     category: 'CLOUD',
   },
   {
     number: '06',
     title: 'Kafka',
-    text: 'Mensageria assíncrona para a comunicação entre serviços e microsserviços.',
+    text: 'Mensageria entre microsserviços, no trabalho atual e no anterior.',
     category: 'MENSAGERIA',
   },
   {
     number: '07',
     title: 'SQL & NoSQL',
-    text: 'Modelagem relacional, consultas eficientes e estruturas flexíveis orientadas a documentos.',
+    text: 'Os dois modelos no trabalho, e SQLite no Homevault e no Rhythmia.',
     category: 'DADOS',
   },
   {
@@ -72,3 +72,23 @@ export const experiences = [
     description: 'Liderei o desenvolvimento de um novo sistema de faturamento e criei APIs e regras de negócio em .NET, com DDD. Também implementei um query runner, fiz code reviews e atuei no fluxo de CI/CD.',
   },
 ]
+
+// Oldest first. An open-ended span runs until today.
+export const careerSpans = [
+  { start: '2023-01', end: '2024-08' },
+  { start: '2024-08', end: '2025-05' },
+  { start: '2025-05' },
+]
+
+// Where each technology appears on this page: a project above, or the work experience.
+export const technologyUsage = {
+  '.NET': ['BatteryBar', 'Homevault', 'Rhythmia', 'work'],
+  'C#': ['BatteryBar', 'Homevault', 'Rhythmia', 'work'],
+  React: ['Homevault'],
+  'Azure & AWS': ['work'],
+  Kafka: ['work'],
+  'SQL & NoSQL': ['Homevault', 'Rhythmia', 'work'],
+}
+
+// Shown larger, in this order. The others follow in the order of the technologies list.
+export const leadTechnologies = ['.NET', 'C#', 'Kafka', 'Azure & AWS']

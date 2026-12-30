@@ -1,20 +1,18 @@
 import { Arrow } from '../components/Arrow'
-import { Download } from 'lucide-react'
+import { Download, Mail } from 'lucide-react'
 
 export function ContactSection({ content }) {
   return (
     <section className="contact-section" id="contato" aria-labelledby="contact-title">
-      <div className="section-wrap contact-inner">
-        <div>
-          <h2 id="contact-title">{content.heading} {content.accent}</h2>
+      <div className="section-wrap">
+        <h2 id="contact-title">{content.heading}</h2>
+        <div className="contact-inner">
           <p className="contact-intro">{content.intro}</p>
-        </div>
-        <div>
-          <a className="contact-email" href="mailto:thiagoarcoverdecontato@gmail.com">thiagoarcoverdecontato<wbr />@gmail.com</a>
-          <div className="actions">
-            <a className="button" href="https://www.linkedin.com/in/thiago-arcoverde/" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
-            <a className="button" href="https://github.com/ThiagoArcoverde" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
-            <a className="button" href={content.resumeHref} download={content.resumeFileName}><Download aria-hidden="true" /> {content.resumeLabel}</a>
+          <a className="contact-email" href="mailto:thiagoarcoverdecontato@gmail.com"><Mail aria-hidden="true" /><span>thiagoarcoverdecontato<wbr />@gmail.com</span></a>
+          <div className="contact-links">
+            <a className="text-link" href="https://www.linkedin.com/in/thiago-arcoverde/" target="_blank" rel="noreferrer">LinkedIn <Arrow /></a>
+            <a className="text-link" href="https://github.com/ThiagoArcoverde" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
+            <a className="text-link" href={content.resumeHref} download={content.resumeFileName}>{content.resumeLabel} <Download aria-hidden="true" /></a>
           </div>
         </div>
       </div>

@@ -53,7 +53,7 @@ O Vite exibirá a URL local da aplicação no terminal.
 | --- | --- |
 | `npm run dev` | Inicia o servidor de desenvolvimento. |
 | `npm run build` | Gera o build de produção em `dist/`. |
-| `npm run check` | Executa a validação de build do projeto. |
+| `npm run check` | Executa os testes e a validação de build do projeto. |
 | `npm run preview` | Serve localmente o build gerado. |
 
 ## Estrutura

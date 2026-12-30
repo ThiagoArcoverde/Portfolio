@@ -1,17 +1,18 @@
 import { experiences, technologies } from './portfolio'
+import { readPreference } from './preferences'
 import { buildProjects, englishProjectCopy, portugueseProjectCopy, spanishProjectCopy } from './projects'
 import portugueseResume from '../assets/resume/curriculo-thiago-arcoverde-pt-br.pdf'
 import englishResume from '../assets/resume/curriculo-thiago-arcoverde-en.pdf'
 import spanishResume from '../assets/resume/curriculo-thiago-arcoverde-es.pdf'
 
 const englishTechnologies = [
-  { number: '01', title: '.NET', text: 'Robust APIs, scalable services, and backend applications ready to evolve.', category: 'BACKEND' },
-  { number: '02', title: 'C#', text: 'Primary language for clear business rules, strong typing, and maintainable code.', category: 'LANGUAGE' },
+  { number: '01', title: '.NET', text: 'APIs, workers, and integrations in production, and the base of all three projects on this page.', category: 'BACKEND' },
+  { number: '02', title: 'C#', text: 'My main language, from business rules to the BatteryBar interface on Windows.', category: 'LANGUAGE' },
   { number: '03', title: 'Node.js', text: 'Lightweight services, integrations, and event-driven APIs with JavaScript on the server.', category: 'BACKEND' },
-  { number: '04', title: 'React', text: 'Component-based, accessible interfaces connected to product needs.', category: 'FRONTEND' },
-  { number: '05', title: 'Azure & AWS', text: 'Cloud, deployment, and infrastructure ready for availability and scale.', category: 'CLOUD' },
-  { number: '06', title: 'Kafka', text: 'Asynchronous messaging for communication between services and microservices.', category: 'MESSAGING' },
-  { number: '07', title: 'SQL & NoSQL', text: 'Relational modeling, efficient queries, and flexible document-oriented structures.', category: 'DATA' },
+  { number: '04', title: 'React', text: 'The Homevault web app and this website.', category: 'FRONTEND' },
+  { number: '05', title: 'Azure & AWS', text: 'The cloud behind the systems I work on, from UAT to production releases.', category: 'CLOUD' },
+  { number: '06', title: 'Kafka', text: 'Messaging between microservices, in my current and previous jobs.', category: 'MESSAGING' },
+  { number: '07', title: 'SQL & NoSQL', text: 'Both models at work, and SQLite in Homevault and Rhythmia.', category: 'DATA' },
   { number: '08', title: 'Docker', text: 'Consistent environments for developing, testing, and shipping with less friction.', category: 'DEVOPS' },
 ]
 
@@ -22,13 +23,13 @@ const englishExperiences = [
 ]
 
 const spanishTechnologies = [
-  { number: '01', title: '.NET', text: 'APIs robustas, servicios escalables y aplicaciones backend listas para evolucionar.', category: 'BACKEND' },
-  { number: '02', title: 'C#', text: 'Lenguaje principal para reglas de negocio claras, tipado fuerte y código sostenible.', category: 'LENGUAJE' },
+  { number: '01', title: '.NET', text: 'APIs, workers e integraciones en producción, y la base de los tres proyectos de esta página.', category: 'BACKEND' },
+  { number: '02', title: 'C#', text: 'Mi lenguaje principal, de las reglas de negocio a la interfaz de BatteryBar en Windows.', category: 'LENGUAJE' },
   { number: '03', title: 'Node.js', text: 'Servicios ligeros, integraciones y APIs orientadas a eventos con JavaScript en el servidor.', category: 'BACKEND' },
-  { number: '04', title: 'React', text: 'Interfaces basadas en componentes, accesibles y conectadas con las necesidades del producto.', category: 'FRONTEND' },
-  { number: '05', title: 'Azure & AWS', text: 'Cloud, despliegue e infraestructura preparados para ofrecer disponibilidad y escala.', category: 'CLOUD' },
-  { number: '06', title: 'Kafka', text: 'Mensajería asíncrona para la comunicación entre servicios y microservicios.', category: 'MENSAJERÍA' },
-  { number: '07', title: 'SQL & NoSQL', text: 'Modelado relacional, consultas eficientes y estructuras flexibles orientadas a documentos.', category: 'DATOS' },
+  { number: '04', title: 'React', text: 'El panel web de Homevault y este sitio.', category: 'FRONTEND' },
+  { number: '05', title: 'Azure & AWS', text: 'La nube de los sistemas en los que trabajo, de las pruebas al despliegue en producción.', category: 'CLOUD' },
+  { number: '06', title: 'Kafka', text: 'Mensajería entre microservicios, en mi trabajo actual y en el anterior.', category: 'MENSAJERÍA' },
+  { number: '07', title: 'SQL & NoSQL', text: 'Los dos modelos en el trabajo, y SQLite en Homevault y Rhythmia.', category: 'DATOS' },
   { number: '08', title: 'Docker', text: 'Entornos consistentes para desarrollar, probar y publicar con menos fricción.', category: 'DEVOPS' },
 ]
 
@@ -40,9 +41,14 @@ const spanishExperiences = [
 
 const portuguese = {
   language: 'pt-BR',
+  page: {
+    title: 'Thiago Arcoverde · Engenheiro de Software',
+    description: 'Portfólio de Thiago Arcoverde, engenheiro de software backend sênior. APIs e integrações em .NET para sistemas financeiros regulados.',
+  },
   header: {
     brandLabel: 'Thiago Arcoverde, início',
-    talk: 'Vamos conversar',
+    menu: 'Menu',
+    skip: 'Pular para os projetos',
     themeLight: 'Ativar tema claro',
     themeDark: 'Ativar tema escuro',
     languageLabel: 'Selecionar idioma',
@@ -54,17 +60,18 @@ const portuguese = {
       { href: '#contato', label: 'Contato' },
     ],
   },
-  terminal: {
-    ariaLabel: 'Resumo técnico',
-    status: 'online',
-    prompt: 'ready to build',
-    location: 'location',
-    experience: 'experience',
+  flow: {
+    description: 'Desenho de um fluxo de análise: a API recebe transações, o Kafka distribui, um worker processa e uma regra aprova ou envia para revisão.',
+    rule: 'Regra',
+    approved: 'Aprovadas',
+    review: 'Em revisão',
+    action: 'Enviar transação',
+    caption: 'Ilustração simplificada do tipo de sistema em que trabalho.',
   },
   hero: {
     greeting: 'Olá, me chamo',
-    name: 'Thiago',
-    intro: 'Sou engenheiro de software backend sênior, especializado em .NET e C#. Gosto de entender o problema por trás do código e construir soluções simples, confiáveis e preparadas para crescer.',
+    lead: 'Engenheiro de software backend sênior. APIs e integrações em .NET para sistemas financeiros regulados.',
+    intro: 'Gosto de entender o problema por trás do código e construir soluções simples, confiáveis e preparadas para crescer.',
     projectsLabel: 'Ver projetos',
   },
   experience: {
@@ -75,6 +82,8 @@ const portuguese = {
   expertise: {
     heading: 'Tecnologias que conheço',
     accent: 'e uso.',
+    usedIn: 'Uso em',
+    work: 'Trabalho',
   },
   projects: {
     heading: 'Alguns dos meus',
@@ -83,8 +92,7 @@ const portuguese = {
     repositories: 'Ver todos no GitHub',
   },
   contact: {
-    heading: 'Como me',
-    accent: 'encontrar?',
+    heading: 'Vamos conversar',
     intro: 'Quer conversar sobre produtos, APIs ou oportunidades? Escolha um caminho e me escreva.',
     resumeLabel: 'Baixar currículo',
     resumeHref: portugueseResume,
@@ -97,9 +105,14 @@ const portuguese = {
 
 const english = {
   language: 'en',
+  page: {
+    title: 'Thiago Arcoverde · Software Engineer',
+    description: 'Portfolio of Thiago Arcoverde, senior backend software engineer. APIs and integrations in .NET for regulated financial systems.',
+  },
   header: {
     brandLabel: 'Thiago Arcoverde, home',
-    talk: "Let's talk",
+    menu: 'Menu',
+    skip: 'Skip to projects',
     themeLight: 'Enable light theme',
     themeDark: 'Enable dark theme',
     languageLabel: 'Select language',
@@ -111,17 +124,18 @@ const english = {
       { href: '#contato', label: 'Contact' },
     ],
   },
-  terminal: {
-    ariaLabel: 'Technical summary',
-    status: 'online',
-    prompt: 'ready to build',
-    location: 'location',
-    experience: 'experience',
+  flow: {
+    description: 'Drawing of a screening flow: the API receives transactions, Kafka distributes them, a worker processes them, and a rule approves them or sends them to review.',
+    rule: 'Rule',
+    approved: 'Approved',
+    review: 'In review',
+    action: 'Send transaction',
+    caption: 'Simplified illustration of the kind of system I work on.',
   },
   hero: {
     greeting: "Hello, I'm",
-    name: 'Thiago',
-    intro: 'I am a senior backend software engineer focused on .NET and C#. I like understanding the problem behind the code and building simple, reliable solutions ready to grow.',
+    lead: 'Senior backend software engineer. APIs and integrations in .NET for regulated financial systems.',
+    intro: 'I like understanding the problem behind the code and building simple, reliable solutions ready to grow.',
     projectsLabel: 'View projects',
   },
   experience: {
@@ -132,6 +146,8 @@ const english = {
   expertise: {
     heading: 'Technologies I know',
     accent: 'and use.',
+    usedIn: 'Used in',
+    work: 'Work',
   },
   projects: {
     heading: 'Some of my',
@@ -140,8 +156,7 @@ const english = {
     repositories: 'View all on GitHub',
   },
   contact: {
-    heading: 'How to',
-    accent: 'find me?',
+    heading: "Let's talk",
     intro: 'Want to talk about products, APIs, or opportunities? Choose a path and get in touch.',
     resumeLabel: 'Download resume',
     resumeHref: englishResume,
@@ -154,9 +169,14 @@ const english = {
 
 const spanish = {
   language: 'es',
+  page: {
+    title: 'Thiago Arcoverde · Ingeniero de Software',
+    description: 'Portafolio de Thiago Arcoverde, ingeniero de software backend sénior. APIs e integraciones en .NET para sistemas financieros regulados.',
+  },
   header: {
     brandLabel: 'Thiago Arcoverde, inicio',
-    talk: 'Hablemos',
+    menu: 'Menú',
+    skip: 'Saltar a los proyectos',
     themeLight: 'Activar tema claro',
     themeDark: 'Activar tema oscuro',
     languageLabel: 'Seleccionar idioma',
@@ -168,17 +188,18 @@ const spanish = {
       { href: '#contato', label: 'Contacto' },
     ],
   },
-  terminal: {
-    ariaLabel: 'Resumen técnico',
-    status: 'online',
-    prompt: 'ready to build',
-    location: 'ubicación',
-    experience: 'experiencia',
+  flow: {
+    description: 'Dibujo de un flujo de análisis: la API recibe transacciones, Kafka las distribuye, un worker las procesa y una regla las aprueba o las envía a revisión.',
+    rule: 'Regla',
+    approved: 'Aprobadas',
+    review: 'En revisión',
+    action: 'Enviar transacción',
+    caption: 'Ilustración simplificada del tipo de sistema en el que trabajo.',
   },
   hero: {
     greeting: 'Hola, soy',
-    name: 'Thiago',
-    intro: 'Soy ingeniero de software backend sénior, especializado en .NET y C#. Me gusta entender el problema detrás del código y construir soluciones simples, confiables y preparadas para crecer.',
+    lead: 'Ingeniero de software backend sénior. APIs e integraciones en .NET para sistemas financieros regulados.',
+    intro: 'Me gusta entender el problema detrás del código y construir soluciones simples, confiables y preparadas para crecer.',
     projectsLabel: 'Ver proyectos',
   },
   experience: {
@@ -189,6 +210,8 @@ const spanish = {
   expertise: {
     heading: 'Tecnologías que conozco',
     accent: 'y uso.',
+    usedIn: 'Uso en',
+    work: 'Trabajo',
   },
   projects: {
     heading: 'Algunos de mis',
@@ -197,8 +220,7 @@ const spanish = {
     repositories: 'Ver todos en GitHub',
   },
   contact: {
-    heading: '¿Cómo',
-    accent: 'encontrarme?',
+    heading: 'Hablemos',
     intro: '¿Quieres hablar sobre productos, APIs u oportunidades? Elige un camino y escríbeme.',
     resumeLabel: 'Descargar currículum',
     resumeHref: spanishResume,
@@ -223,7 +245,7 @@ export function getInitialLanguage() {
   const urlLanguage = getLanguageFromUrl()
   if (urlLanguage) return urlLanguage
 
-  const savedLanguage = window.localStorage.getItem('portfolio-language')
+  const savedLanguage = readPreference('portfolio-language')
   if (savedLanguage === 'pt-BR' || savedLanguage === 'en' || savedLanguage === 'es') return savedLanguage
   if (window.navigator.language.toLowerCase().startsWith('es')) return 'es'
   return window.navigator.language.toLowerCase().startsWith('en') ? 'en' : 'pt-BR'
