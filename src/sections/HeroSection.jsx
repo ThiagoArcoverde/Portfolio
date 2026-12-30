@@ -1,7 +1,7 @@
 import { Download } from 'lucide-react'
-import { PaymentStory } from '../components/PaymentStory'
+import { TransactionFlow } from '../components/TransactionFlow'
 
-export function HeroSection({ content, story, resume }) {
+export function HeroSection({ content, flow, resume }) {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-inner section-wrap">
@@ -21,7 +21,7 @@ export function HeroSection({ content, story, resume }) {
           </div>
         </div>
       </div>
-      <PaymentStory content={story} />
+      <TransactionFlow content={flow} />
     </section>
   )
 }
