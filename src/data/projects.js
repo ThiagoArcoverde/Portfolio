@@ -6,10 +6,14 @@ import batteryDevicesLightEn from '../assets/projects/batterybar-devices-light-e
 import batteryDevicesLightPt from '../assets/projects/batterybar-devices-light-pt.webp'
 import batteryLightEn from '../assets/projects/batterybar-light-en.webp'
 import batteryLightPt from '../assets/projects/batterybar-light-pt.webp'
-import homevaultCompact from '../assets/projects/homevault-compact.webp'
-import homevaultImage from '../assets/projects/homevault.webp'
-import rhythmiaCompact from '../assets/projects/rhythmia-compact.webp'
-import rhythmiaImage from '../assets/projects/rhythmia.webp'
+import homevaultCompactEn from '../assets/projects/homevault-compact-en.webp'
+import homevaultCompactPt from '../assets/projects/homevault-compact.webp'
+import homevaultEn from '../assets/projects/homevault-en.webp'
+import homevaultPt from '../assets/projects/homevault.webp'
+import rhythmiaCompactEn from '../assets/projects/rhythmia-compact-en.webp'
+import rhythmiaCompactPt from '../assets/projects/rhythmia-compact.webp'
+import rhythmiaEn from '../assets/projects/rhythmia-en.webp'
+import rhythmiaPt from '../assets/projects/rhythmia.webp'
 
 const batteryImages = {
   en: {
@@ -38,8 +42,8 @@ const projects = [
     id: 'homevault',
     title: 'Homevault',
     stack: ['.NET 10', 'EF Core', 'SQLite', 'React', 'TypeScript'],
-    image: homevaultImage,
-    compact: { src: homevaultCompact, width: 726, height: 816 },
+    image: { pt: homevaultPt, en: homevaultEn },
+    compact: { src: { pt: homevaultCompactPt, en: homevaultCompactEn }, width: 726, height: 816 },
     width: 1440,
     height: 924,
     hrefs: [`${github}/homevault-api`, `${github}/homevault-web`],
@@ -48,8 +52,8 @@ const projects = [
     id: 'rhythmia',
     title: 'Rhythmia',
     stack: ['.NET 10', 'Discord.Net', 'SQLite', 'SkiaSharp'],
-    image: rhythmiaImage,
-    compact: { src: rhythmiaCompact, width: 816, height: 826 },
+    image: { pt: rhythmiaPt, en: rhythmiaEn },
+    compact: { src: { pt: rhythmiaCompactPt, en: rhythmiaCompactEn }, width: 816, height: 826 },
     width: 1480,
     height: 950,
     hrefs: [`${github}/Rhythmia-Osu`],
@@ -57,13 +61,13 @@ const projects = [
 ]
 
 export function buildProjects(copy, imageLanguage) {
-  return projects.map(({ hrefs, image, ...project }) => {
+  return projects.map(({ hrefs, image, compact, ...project }) => {
     const { linkLabels, ...text } = copy[project.id]
     const images = project.id === 'batterybar'
       ? batteryImages[imageLanguage]
-      : image && { dark: { src: image }, light: { src: image } }
+      : { dark: { src: image[imageLanguage] }, light: { src: image[imageLanguage] } }
 
-    return { ...project, ...text, images, links: hrefs.map((href, index) => ({ href, label: linkLabels[index] })) }
+    return { ...project, ...text, images, compact: compact && { ...compact, src: compact.src[imageLanguage] }, links: hrefs.map((href, index) => ({ href, label: linkLabels[index] })) }
   })
 }
 
